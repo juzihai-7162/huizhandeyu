@@ -1,0 +1,2055 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e4">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="会展德语背词">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>会展德语 L3–L4 · 双向背词</title>
+<style>
+:root {
+  --paper: #f4f0e4;
+  --paper-deep: #ebe5d4;
+  --card: #fffdf7;
+  --ink: #20352e;
+  --muted: #6e7c73;
+  --line: #ddd5c2;
+  --line-soft: #ece6d8;
+  --green: #125b49;
+  --green-strong: #0d4b3c;
+  --green-mid: #2e7a64;
+  --green-soft: #e4f1e9;
+  --green-line: #9fcbb8;
+  --blue: #1f5d76;
+  --blue-soft: #e8f1f4;
+  --red: #a54032;
+  --red-strong: #8e3226;
+  --red-soft: #fbe9e3;
+  --red-line: #e2b0a5;
+  --amber: #89621e;
+  --amber-soft: #f8efd9;
+  --amber-line: #e5ce9e;
+  --shadow: 0 18px 42px rgba(45, 59, 47, 0.08);
+  --shadow-small: 0 7px 20px rgba(45, 59, 47, 0.06);
+  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-md: 15px;
+  --font-ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-de: "Avenir Next", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(850px 430px at 92% -7%, rgba(187, 215, 203, 0.62), transparent 68%),
+    radial-gradient(700px 420px at -10% 32%, rgba(224, 212, 181, 0.52), transparent 70%),
+    linear-gradient(180deg, #f8f4ea 0%, var(--paper) 50%, #f0eadb 100%);
+  background-attachment: fixed;
+}
+
+body.modal-open { overflow: hidden; }
+
+button, input { font: inherit; }
+button { color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:not(:disabled) { cursor: pointer; }
+button:disabled { cursor: default; }
+p, h1, h2, h3, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+::selection { background: #c7dfd4; color: var(--ink); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding:
+    calc(14px + var(--safe-top))
+    calc(clamp(15px, 4.5vw, 30px) + var(--safe-right))
+    calc(32px + var(--safe-bottom))
+    calc(clamp(15px, 4.5vw, 30px) + var(--safe-left));
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #2d7b9e;
+  outline-offset: 3px;
+}
+
+/* ───────────── Home header ───────────── */
+.home-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  margin-bottom: 21px;
+}
+.brand { display: flex; align-items: flex-start; gap: 13px; min-width: 0; }
+.brand-mark {
+  flex: 0 0 auto; position: relative; width: 47px; height: 54px; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 7px 7px 12px 12px;
+  background: var(--green); color: #f9f4e8;
+  font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 700;
+  letter-spacing: 0.5px; box-shadow: 0 7px 16px rgba(18, 91, 73, 0.2);
+}
+.brand-mark::before {
+  content: ""; position: absolute; left: 6px; right: 6px; top: 5px; bottom: 5px;
+  border: 1px solid rgba(249, 244, 232, 0.38); border-radius: 3px 3px 7px 7px;
+  pointer-events: none;
+}
+.brand-mark::after {
+  content: ""; position: absolute; left: -3px; right: -3px; bottom: 7px;
+  height: 7px; background: var(--blue); border-radius: 2px; opacity: 0.94;
+}
+.brand-mark span { position: relative; z-index: 1; margin-top: -3px; }
+.eyebrow {
+  font-family: var(--font-de); font-size: 10.5px; font-weight: 700;
+  letter-spacing: 0.2em; color: var(--green-mid); margin: 1px 0 2px;
+}
+.brand h1 {
+  font-family: var(--font-serif); font-size: clamp(26px, 7.2vw, 33px);
+  font-weight: 700; line-height: 1.18; letter-spacing: 0.015em;
+}
+.brand h1 .level {
+  font-family: var(--font-de); font-size: 0.68em; letter-spacing: 0.02em;
+  font-weight: 700; color: var(--blue); white-space: nowrap;
+}
+.brand .sub { margin-top: 4px; font-size: 13px; color: var(--muted); letter-spacing: 0.06em; }
+.info-btn {
+  flex: 0 0 auto; width: 43px; height: 43px; margin-top: 2px; border-radius: 50%;
+  border: 1px solid var(--line); background: rgba(255, 253, 247, 0.7);
+  font-family: Georgia, serif; font-size: 20px; font-style: italic; font-weight: 700;
+  color: var(--green); box-shadow: var(--shadow-small);
+}
+.info-btn:active { transform: scale(0.95); }
+
+/* ───────────── Cards and buttons ───────────── */
+.hero-card {
+  position: relative; overflow: hidden;
+  padding: 20px 19px 16px;
+  background: var(--card);
+  border: 1px solid rgba(214, 205, 185, 0.85);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+}
+.hero-card::after {
+  content: "DE"; position: absolute; right: 9px; top: -19px; pointer-events: none;
+  font-family: Georgia, serif; font-weight: 700; font-size: 112px; line-height: 1;
+  color: rgba(18, 91, 73, 0.045); letter-spacing: -0.07em;
+}
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.kicker {
+  font-size: 12px; font-weight: 700; color: var(--green-mid); letter-spacing: 0.13em;
+}
+.saved-note { font-size: 11.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.saved-note::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #6eaa86; }
+.saved-note.unsaved::before { background: #c18a39; }
+.hero-count { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 11px; }
+.hero-count strong {
+  font-family: Georgia, "Times New Roman", serif; font-size: 53px; line-height: 1.05;
+  font-weight: 700; color: var(--green-strong); letter-spacing: -0.035em;
+}
+.hero-count span { font-size: 15px; color: var(--muted); font-weight: 500; }
+.progress-rail {
+  height: 8px; border-radius: 99px; background: #e9e4d6; overflow: hidden;
+}
+.progress-rail > i {
+  display: block; height: 100%; min-width: 0; border-radius: inherit;
+  background: linear-gradient(90deg, #226c57, #4f9c80);
+  transition: width 0.35s ease;
+}
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px; margin-top: 14px;
+}
+.hero-stat {
+  min-height: 52px; padding: 8px 9px; text-align: left;
+  border: 1px solid transparent; border-radius: 12px; background: transparent;
+}
+button.hero-stat { border-color: var(--line-soft); background: #faf7ee; }
+button.hero-stat:active { background: #f1ecdf; transform: scale(0.985); }
+.hero-stat span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+.hero-stat strong {
+  display: block; margin-top: 2px; font-family: var(--font-de);
+  font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--ink);
+}
+.hero-stat.wrong-stat strong { color: var(--red); }
+.hero-stat em { font-style: normal; font-size: 11px; color: var(--muted); font-weight: 500; }
+
+.resume-card {
+  display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 13px;
+  padding: 14px 15px; text-align: left;
+  border: 1px solid #b7d2ca; border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #e5f1eb 0%, #edf4ee 100%);
+  box-shadow: var(--shadow-small);
+}
+.resume-card:active { transform: scale(0.988); }
+.resume-play {
+  flex: 0 0 auto; width: 38px; height: 38px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--green); color: #fffdf7; font-size: 14px;
+  box-shadow: 0 5px 12px rgba(18, 91, 73, 0.2);
+}
+.resume-copy { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.resume-copy small { font-size: 11px; font-weight: 700; color: var(--green-mid); letter-spacing: 0.08em; }
+.resume-copy strong { font-size: 15.5px; color: var(--ink); margin-top: 2px; }
+.resume-copy em { font-style: normal; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.resume-go { flex: 0 0 auto; font-size: 13px; font-weight: 700; color: var(--green); white-space: nowrap; }
+
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 10px; margin: 27px 2px 11px;
+}
+.section-head h2 {
+  font-family: var(--font-serif); font-size: 20px; line-height: 1.3; font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.section-head .aside { text-align: right; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.section-head .aside b { font-weight: 700; color: var(--green); }
+
+.filter-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+}
+.filter-btn {
+  position: relative; min-height: 76px; width: 100%; padding: 11px 12px 10px;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; gap: 5px;
+  text-align: left; border-radius: var(--radius-md);
+  border: 1px solid var(--line); background: rgba(255, 253, 247, 0.72);
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.filter-btn:active { transform: scale(0.982); }
+.filter-btn .f-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; }
+.filter-btn strong { font-size: 14.5px; line-height: 1.35; font-weight: 700; letter-spacing: 0.01em; overflow-wrap: anywhere; }
+.filter-btn .f-count {
+  flex: 0 0 auto; min-width: 29px; padding: 1px 6px; border-radius: 99px;
+  background: #eee9db; color: var(--muted); font-family: var(--font-de);
+  font-size: 12px; line-height: 1.55; text-align: center; font-weight: 700;
+}
+.filter-btn small { font-size: 11px; line-height: 1.4; color: var(--muted); }
+.filter-btn[aria-pressed="true"] {
+  background: var(--green); border-color: var(--green);
+  box-shadow: 0 9px 20px rgba(18, 91, 73, 0.17);
+}
+.filter-btn[aria-pressed="true"] strong { color: #fffdf7; }
+.filter-btn[aria-pressed="true"] small { color: #cfe1d7; }
+.filter-btn[aria-pressed="true"] .f-count { background: rgba(255, 253, 247, 0.17); color: #fffdf7; }
+.filter-btn .check-dot {
+  display: none; position: absolute; right: 9px; bottom: 9px; width: 5px; height: 5px; border-radius: 50%;
+  background: #f2d592;
+}
+.filter-btn[aria-pressed="true"] .check-dot { display: block; }
+.filter-btn[aria-pressed="true"] small { padding-right: 10px; }
+
+.filter-note {
+  margin: 10px 3px 0; font-size: 12px; line-height: 1.6; color: var(--muted);
+}
+.filter-note b { font-weight: 700; color: var(--green); }
+
+.mode-card {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 111px;
+  margin-top: 10px; padding: 16px 15px; text-align: left;
+  border-radius: var(--radius-lg); border: 1px solid var(--line);
+  background: var(--card); box-shadow: var(--shadow-small);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.mode-card:active { transform: scale(0.988); }
+.mode-letter {
+  flex: 0 0 auto; width: 48px; height: 63px; display: flex; align-items: center; justify-content: center;
+  border-radius: 13px; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 31px;
+  line-height: 1; letter-spacing: 0;
+}
+.mode-a .mode-letter { color: var(--green); background: var(--green-soft); border: 1px solid #c6dfd3; }
+.mode-b .mode-letter { color: var(--blue); background: var(--blue-soft); border: 1px solid #c3d9e0; }
+.mode-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mode-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--green-mid); }
+.mode-b .mode-kicker { color: var(--blue); }
+.mode-body strong { font-family: var(--font-serif); font-size: 19px; line-height: 1.35; font-weight: 700; }
+.mode-body .mode-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.mode-body .mode-plan { font-size: 11.5px; color: var(--green); font-weight: 600; margin-top: 2px; }
+.mode-b .mode-plan { color: var(--blue); }
+.mode-arrow {
+  flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid var(--line); color: var(--green);
+  font-family: var(--font-de); font-size: 18px; line-height: 1;
+}
+.mode-b .mode-arrow { color: var(--blue); }
+.mode-card.is-empty { opacity: 0.77; }
+
+.home-foot {
+  margin-top: 25px; padding: 0 3px; display: flex; flex-wrap: wrap;
+  justify-content: space-between; align-items: center; gap: 10px;
+  font-size: 11.5px; color: var(--muted);
+}
+.offline-flag { display: inline-flex; align-items: center; gap: 6px; }
+.offline-flag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #76a18a; }
+.text-btn {
+  border: 0; background: transparent; padding: 6px 0; font-size: 12px; color: var(--green);
+  text-decoration: underline; text-decoration-color: rgba(18, 91, 73, 0.35); text-underline-offset: 4px;
+}
+
+/* ───────────── Session shell ───────────── */
+.play-wrap { padding-top: calc(10px + var(--safe-top)); }
+.play-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 43px; }
+.back-btn {
+  min-height: 43px; padding: 7px 12px 7px 8px; border: 0; border-radius: 12px;
+  background: transparent; color: var(--green); font-size: 14px; font-weight: 700;
+}
+.back-btn:active { background: rgba(18, 91, 73, 0.08); }
+.play-title { font-size: 12px; letter-spacing: 0.09em; color: var(--muted); font-weight: 700; text-align: center; }
+.rule-btn {
+  min-height: 39px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 99px;
+  background: rgba(255, 253, 247, 0.66); color: var(--green); font-size: 12px; font-weight: 600;
+}
+.session-progress { margin: 8px 2px 0; }
+.sp-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  margin-bottom: 8px; font-family: var(--font-ui); font-size: 13px; color: var(--muted);
+  white-space: nowrap;
+}
+.sp-left { display: inline-flex; align-items: center; gap: 7px; min-width: 0; white-space: nowrap; }
+.sp-count { white-space: nowrap; }
+.sp-count b { font-family: var(--font-de); font-size: 16px; color: var(--ink); font-weight: 700; }
+.scope-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 2px;
+  border: 1px solid #c9dfd4; border-radius: 99px; background: var(--green-soft);
+  color: var(--green); font-size: 11.5px; font-weight: 700; line-height: 1.45;
+  white-space: nowrap;
+}
+.scope-chip .scope-cap {
+  font-family: var(--font-ui); font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.03em; color: var(--green-mid);
+}
+.scope-chip b { font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; color: var(--green-strong); }
+.sp-top .sp-score {
+  display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto;
+  font-family: var(--font-de); font-size: 13px; letter-spacing: 0.02em; white-space: nowrap;
+}
+.sp-top .sp-score .ok { color: var(--green); font-weight: 700; }
+.sp-top .sp-score .bad { color: var(--red); font-weight: 700; }
+.sp-top .sp-score .combo {
+  display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px 2px;
+  border: 1px solid #ead8ad; border-radius: 99px; background: #fbf2dc;
+  color: #87611a; font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+  line-height: 1.45; letter-spacing: 0; white-space: nowrap;
+}
+.sp-top .sp-score .combo b { font-family: var(--font-de); font-size: 12px; font-weight: 700; color: #76510e; line-height: 1.45; }
+
+.question-card {
+  margin-top: 15px; padding: 18px 17px 20px; overflow: hidden;
+  background: var(--card); border: 1px solid rgba(214, 205, 185, 0.9);
+  border-radius: var(--radius-xl); box-shadow: var(--shadow);
+}
+.meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 17px; }
+.badge {
+  display: inline-flex; align-items: center; min-height: 25px; padding: 3px 9px;
+  border-radius: 99px; font-size: 11px; line-height: 1.35; font-weight: 600;
+  border: 1px solid var(--line-soft); background: #f7f3e8; color: var(--muted); white-space: nowrap;
+}
+.badge.source-note { background: var(--green-soft); border-color: #c9dfd4; color: var(--green); }
+.badge.source-textbook { background: var(--blue-soft); border-color: #c7dce3; color: var(--blue); }
+.badge.source-extra { background: var(--amber-soft); border-color: var(--amber-line); color: var(--amber); }
+.badge.core { background: #fff7e6; border-color: #e9d8ad; color: #87611a; }
+.badge.core::before { content: "★"; margin-right: 3px; font-size: 10px; }
+.badge.type-long { background: #f1edf8; border-color: #d9d0e9; color: #5a477e; }
+
+.q-instruction {
+  font-size: 12px; font-weight: 600; color: var(--green-mid); letter-spacing: 0.08em; line-height: 1.5;
+}
+.q-prompt-de {
+  margin-top: 10px; font-family: var(--font-de); font-weight: 700; color: var(--ink);
+  font-size: clamp(27px, 7.5vw, 37px); line-height: 1.24; letter-spacing: -0.018em;
+  overflow-wrap: anywhere; hyphens: none;
+}
+.q-prompt-de.is-long { font-size: clamp(22px, 5.9vw, 29px); line-height: 1.34; letter-spacing: -0.012em; }
+.q-prompt-zh {
+  margin-top: 10px; font-family: var(--font-serif); font-weight: 700; color: var(--ink);
+  font-size: clamp(25px, 6.8vw, 34px); line-height: 1.38; letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.q-prompt-zh.is-long { font-size: clamp(23px, 6.1vw, 30px); line-height: 1.48; }
+.prompt-hints { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 11px; }
+.hint-badge {
+  display: inline-flex; align-items: center; min-height: 28px; padding: 3px 10px;
+  border-radius: 8px; background: #eef5f0; border: 1px dashed #a9cabb;
+  color: var(--green); font-size: 12px; font-weight: 600; line-height: 1.35;
+}
+.hint-badge.grammar { background: #f1f4f6; border-color: #b7cbd5; color: var(--blue); }
+.usage-note {
+  margin-top: 9px; padding: 8px 11px; border-radius: 10px; background: #f8f4ea;
+  border-left: 3px solid #d4b778; font-size: 12.5px; line-height: 1.55; color: #685b42;
+}
+.usage-note b { font-weight: 700; margin-right: 4px; color: #72511a; }
+
+/* ───────────── Mode A options ───────────── */
+.options { display: flex; flex-direction: column; gap: 9px; margin-top: 19px; }
+.option-btn {
+  display: flex; align-items: center; gap: 11px; width: 100%; min-height: 58px;
+  padding: 10px 11px; text-align: left;
+  border: 1.5px solid var(--line); border-radius: var(--radius-md);
+  background: #fbf8f0; color: var(--ink);
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.option-btn:not(:disabled):active { transform: scale(0.988); background: #f1ecdf; }
+.option-key {
+  flex: 0 0 auto; width: 31px; height: 31px; display: grid; place-items: center;
+  border-radius: 9px; background: #ede8da; color: var(--muted);
+  font-family: var(--font-de); font-weight: 700; font-size: 13px; line-height: 1;
+}
+.option-text { flex: 1 1 auto; min-width: 0; font-size: 16.5px; line-height: 1.45; font-weight: 600; overflow-wrap: anywhere; }
+.option-mark { flex: 0 0 auto; width: 21px; text-align: center; font-family: var(--font-de); font-size: 18px; font-weight: 700; line-height: 1; color: transparent; }
+.option-btn.correct { background: var(--green-soft); border-color: #80b39f; color: #104a3b; }
+.option-btn.correct .option-key { background: #c8e3d6; color: var(--green-strong); }
+.option-btn.correct .option-mark { color: var(--green); }
+.option-btn.wrong { background: var(--red-soft); border-color: #d79c91; color: var(--red-strong); }
+.option-btn.wrong .option-key { background: #f2cbc2; color: var(--red-strong); }
+.option-btn.wrong .option-mark { color: var(--red); }
+.option-btn.dimmed { opacity: 0.58; }
+.option-btn:disabled { -webkit-text-fill-color: currentColor; opacity: 1; }
+.option-btn.dimmed:disabled { opacity: 0.58; }
+
+/* ───────────── Feedback and review actions ───────────── */
+.feedback {
+  display: flex; align-items: flex-start; gap: 11px; margin-top: 16px; padding: 12px 13px;
+  border-radius: var(--radius-md); border: 1px solid transparent; line-height: 1.55;
+}
+.feedback.good { background: var(--green-soft); border-color: #bcdacb; color: #154d3e; }
+.feedback.bad { background: var(--red-soft); border-color: #edc5bb; color: #7e3328; }
+.fb-icon {
+  flex: 0 0 auto; width: 25px; height: 25px; display: grid; place-items: center;
+  margin-top: 1px; border-radius: 50%; color: #fffdf7; font-family: var(--font-de);
+  font-size: 14px; line-height: 1; font-weight: 700;
+}
+.feedback.good .fb-icon { background: #39836b; }
+.feedback.bad .fb-icon { background: #bb5c4c; }
+.feedback strong { display: block; font-size: 15px; font-weight: 700; line-height: 1.45; }
+.feedback p { margin-top: 3px; font-size: 13px; line-height: 1.6; }
+.feedback p b { font-weight: 700; }
+.feedback .answer-em { font-family: var(--font-de); font-weight: 700; font-size: 14.5px; overflow-wrap: anywhere; }
+
+.review-block { margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--line-soft); }
+.review-label { font-size: 11.5px; color: var(--muted); margin-bottom: 9px; letter-spacing: 0.03em; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 53px; width: 100%; padding: 11px 14px; border-radius: 15px;
+  border: 1.5px solid transparent; font-size: 16px; font-weight: 700; line-height: 1.35;
+  text-align: center; transition: transform 0.13s ease, background 0.15s ease, opacity 0.15s ease;
+}
+.btn:not(:disabled):active { transform: scale(0.978); }
+.btn-primary { background: var(--green); color: #fffdf7; box-shadow: 0 8px 18px rgba(18, 91, 73, 0.18); }
+.btn-primary:not(:disabled):active { background: var(--green-strong); }
+.btn-secondary { background: #f8f4e9; border-color: var(--line); color: var(--ink); }
+.btn-quiet { background: transparent; border-color: var(--line); color: var(--muted); }
+.btn-danger { background: var(--red); color: #fffdf8; box-shadow: 0 8px 18px rgba(165, 64, 50, 0.16); }
+.btn:disabled { opacity: 0.43; box-shadow: none; background: #f3eee2; border-color: var(--line-soft); color: var(--muted); }
+.btn .btn-arrow { font-family: var(--font-de); font-size: 19px; line-height: 1; margin-left: 2px; }
+.review-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 9px; }
+.review-row .btn { min-height: 48px; font-size: 14px; padding: 9px 8px; border-radius: 13px; }
+.review-note { margin-top: 8px; font-size: 11px; color: var(--muted); text-align: center; line-height: 1.5; }
+
+/* ───────────── Mode B: spelling ───────────── */
+.spell-area { margin-top: 17px; }
+.spell-label { display: block; margin-bottom: 7px; font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
+.spell-input {
+  display: block; width: 100%; min-height: 63px; padding: 10px 13px;
+  border: 2px solid #b6cec4; border-radius: 15px; background: #fffef9;
+  color: var(--ink); font-family: var(--font-de); font-size: clamp(23px, 6vw, 29px);
+  font-weight: 600; line-height: 1.4; letter-spacing: 0.005em;
+  caret-color: var(--green); -webkit-appearance: none; appearance: none;
+  -webkit-user-select: text; user-select: text;
+}
+.spell-input::placeholder { color: #a8aa9e; font-size: 18px; font-weight: 400; letter-spacing: 0; }
+.spell-input:focus { outline: none; border-color: var(--green-mid); box-shadow: 0 0 0 4px rgba(46, 122, 100, 0.13); }
+.spell-input.is-wrong { border-color: #cd907f; }
+.spell-tools { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.hint-toggle {
+  min-height: 43px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: #f8f4ea; color: #615744; font-size: 13px; font-weight: 600; line-height: 1.3;
+}
+.hint-toggle:active { background: #eee8da; }
+.spell-mini { margin-left: auto; font-size: 11px; color: var(--muted); line-height: 1.45; }
+.hint-box {
+  margin-top: 11px; padding: 11px 12px; border: 1px solid #cfded9; border-radius: 13px;
+  background: #f4f8f4;
+}
+.hint-box .hint-title { font-size: 11px; color: var(--green-mid); font-weight: 700; letter-spacing: 0.04em; margin-bottom: 7px; }
+.hint-words { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 7px 12px; }
+.hint-word { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.2; }
+.hint-word .hw-pattern { font-family: var(--font-de); font-size: 22px; font-weight: 600; color: var(--ink); white-space: nowrap; letter-spacing: 0.01em; }
+.hint-word .hw-pattern b { color: var(--green-strong); font-weight: 800; }
+.hint-word .hw-count { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.hint-sep { font-family: var(--font-de); font-size: 20px; color: var(--muted); line-height: 1.4; padding-bottom: 12px; }
+.spell-actions { margin-top: 14px; }
+.spell-actions .btn-primary { min-height: 56px; }
+.spell-foot { margin-top: 9px; font-size: 11px; line-height: 1.6; color: var(--muted); text-align: center; }
+
+.spell-result { margin-top: 16px; }
+.answer-pair { display: flex; flex-direction: column; gap: 11px; margin-top: 12px; }
+.answer-line { padding: 10px 11px 11px; border: 1px solid var(--line-soft); border-radius: 12px; background: #fbf8f0; }
+.answer-line .al-label { display: block; font-size: 10.5px; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+.diff-text {
+  display: block; min-height: 32px; font-family: var(--font-de); font-size: clamp(21px, 5.7vw, 27px);
+  font-weight: 600; line-height: 1.55; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.answer-line.is-expected { border-color: #c9dcd3; background: #f5f9f5; }
+.ch {
+  display: inline-block; border-radius: 3px; padding: 0 0.5px;
+  color: inherit;
+}
+.ch.space { min-width: 0.30em; }
+.ch.bad {
+  color: var(--red-strong); background: #f9dcd5; text-decoration: underline;
+  text-decoration-color: #c65d4d; text-decoration-thickness: 2px; text-underline-offset: 3px;
+  padding: 0 1.5px; margin: 0 0.3px; font-weight: 700;
+}
+.ch.bad.space { background: #f6c9bf; }
+.diff-legend { margin-top: 8px; font-size: 11px; color: var(--muted); line-height: 1.55; }
+.diff-legend .red-dot { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 2px; background: #e1a294; }
+
+/* ───────────── Mode B: chunk ordering ───────────── */
+.chunk-area { margin-top: 17px; }
+.chunk-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.chunk-label { font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
+.chunk-count { font-size: 11px; color: var(--muted); font-family: var(--font-de); white-space: nowrap; }
+.chunk-tray {
+  min-height: 101px; padding: 10px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 7px;
+  border: 1.5px dashed #bfc8bd; border-radius: 15px; background: #faf8f1;
+}
+.chunk-tray.is-empty { justify-content: center; align-items: center; }
+.chunk-placeholder { font-size: 13px; color: #8d968c; text-align: center; line-height: 1.6; padding: 10px 5px; }
+.chunk-slot {
+  display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+  min-height: 43px; padding: 7px 10px 7px 6px;
+  border: 1px solid #cbd7d0; border-radius: 11px; background: #fffdf7;
+  color: var(--ink); font-family: var(--font-de); font-size: 16px; font-weight: 600; line-height: 1.35;
+  text-align: left; overflow-wrap: anywhere;
+}
+.chunk-slot .slot-num {
+  flex: 0 0 auto; width: 21px; height: 21px; display: grid; place-items: center;
+  border-radius: 7px; background: #e6efe9; color: var(--green); font-family: var(--font-ui);
+  font-size: 10px; font-weight: 700; line-height: 1;
+}
+.chunk-slot:not(:disabled):active { background: #eef7f1; }
+.chunk-slot:disabled { -webkit-text-fill-color: currentColor; opacity: 1; }
+.chunk-slot.good { border-color: #88b6a3; background: var(--green-soft); color: #114d3e; }
+.chunk-slot.good .slot-num { background: #c5e0d2; color: var(--green-strong); }
+.chunk-slot.bad { border-color: #db9f93; background: var(--red-soft); color: var(--red-strong); }
+.chunk-slot.bad .slot-num { background: #f0c8bf; color: var(--red-strong); }
+.chunk-slot.missing { border-style: dashed; border-color: #d79b8f; background: #fff8f5; color: var(--red-strong); }
+.chunk-slot.missing .slot-num { background: #f4d3cb; color: var(--red-strong); }
+.chunk-bank-label { margin: 14px 2px 7px; font-size: 11.5px; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; }
+.chunk-bank { display: flex; flex-wrap: wrap; gap: 8px; }
+.chunk-bank-btn {
+  min-height: 47px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid #c8d5cd;
+  background: #fffdf7; color: var(--ink); font-family: var(--font-de); font-size: 16px;
+  font-weight: 600; line-height: 1.35; text-align: center; overflow-wrap: anywhere;
+  box-shadow: 0 3px 0 #e8e2d5; transition: transform 0.12s ease, background 0.15s ease;
+}
+.chunk-bank-btn:not(:disabled):active { transform: translateY(1px); background: #eff6f1; box-shadow: 0 2px 0 #e8e2d5; }
+.chunk-controls { display: flex; gap: 8px; margin-top: 13px; flex-wrap: wrap; }
+.chunk-tool {
+  flex: 1 1 0; min-width: 88px; min-height: 44px; padding: 7px 10px;
+  border: 1px solid var(--line); border-radius: 12px; background: #f8f4e9;
+  color: #5d6359; font-size: 13px; font-weight: 600;
+}
+.chunk-tool:disabled { opacity: 0.4; }
+.chunk-check { width: 100%; margin-top: 10px; }
+.correct-sequence { margin-top: 11px; padding: 11px 12px; border: 1px solid #bed8cc; border-radius: 13px; background: #f4f9f5; }
+.correct-sequence .cs-label { display: block; font-size: 10.5px; letter-spacing: 0.06em; color: var(--green-mid); font-weight: 700; margin-bottom: 7px; }
+.correct-sequence .cs-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cs-chip {
+  display: inline-block; padding: 5px 9px; border-radius: 9px; border: 1px solid #bdd8c9;
+  background: #fffdf7; font-family: var(--font-de); font-size: 15px; line-height: 1.35;
+  font-weight: 600; color: var(--ink); overflow-wrap: anywhere;
+}
+.cs-chip .cs-n { display: inline-block; min-width: 17px; margin-right: 3px; color: var(--green-mid); font-family: var(--font-ui); font-size: 10px; font-weight: 700; vertical-align: middle; }
+
+/* ───────────── Completion ───────────── */
+.complete-wrap {
+  min-height: calc(100vh - 90px); min-height: calc(100dvh - 90px);
+  display: flex; flex-direction: column; justify-content: center; padding-top: 22px; padding-bottom: 22px;
+}
+.complete-card {
+  padding: 30px 21px 23px; text-align: center; background: var(--card);
+  border: 1px solid rgba(214, 205, 185, 0.9); border-radius: var(--radius-xl); box-shadow: var(--shadow);
+}
+.complete-seal {
+  width: 72px; height: 72px; margin: 0 auto 14px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid #b5d4c5; background: var(--green-soft);
+  color: var(--green); font-family: var(--font-de); font-size: 33px; font-weight: 700;
+  box-shadow: 0 0 0 7px rgba(228, 241, 233, 0.48);
+}
+.complete-kicker { font-family: var(--font-de); font-size: 10.5px; font-weight: 700; letter-spacing: 0.19em; color: var(--green-mid); }
+.complete-title { margin-top: 6px; font-family: var(--font-serif); font-size: clamp(26px, 7.4vw, 34px); line-height: 1.3; font-weight: 700; }
+.complete-sub { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
+.summary-cell { padding: 12px 5px; border: 1px solid var(--line-soft); border-radius: 14px; background: #faf7ee; }
+.summary-cell strong { display: block; font-family: Georgia, serif; font-size: 29px; line-height: 1.2; color: var(--green-strong); font-weight: 700; }
+.summary-cell.bad-sum strong { color: var(--red); }
+.summary-cell.blue-sum strong { color: var(--blue); }
+.summary-cell span { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); }
+.complete-foot { margin: 16px 0 21px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.complete-foot b { color: var(--ink); }
+.complete-actions .btn + .btn { margin-top: 9px; }
+
+/* ───────────── Modal, toast ───────────── */
+.modal-root { position: relative; z-index: 50; }
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center;
+  padding: 20px 10px calc(10px + var(--safe-bottom));
+  background: rgba(24, 38, 32, 0.46); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  animation: fade-in 0.16s ease both;
+}
+.modal-panel {
+  width: 100%; max-width: 610px; max-height: min(86vh, 86dvh); max-height: min(86dvh, 86dvh);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: #fffdf7; border: 1px solid rgba(210, 202, 184, 0.9);
+  border-radius: 24px; box-shadow: 0 25px 80px rgba(16, 28, 23, 0.28);
+  animation: sheet-up 0.22s ease both;
+}
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 19px 19px 12px; }
+.modal-head .m-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--green-mid); }
+.modal-head h2 { margin-top: 4px; font-family: var(--font-serif); font-size: 23px; line-height: 1.35; font-weight: 700; }
+.modal-close {
+  flex: 0 0 auto; width: 39px; height: 39px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid var(--line); background: #faf7ee; color: var(--ink);
+  font-family: var(--font-de); font-size: 23px; line-height: 1; padding-bottom: 2px;
+}
+.modal-body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 1px 19px calc(19px + var(--safe-bottom)); }
+.modal-panel.confirm-panel { max-width: 430px; }
+.confirm-content { padding: 24px 20px calc(19px + var(--safe-bottom)); text-align: left; }
+.confirm-content h2 { font-family: var(--font-serif); font-size: 23px; line-height: 1.4; font-weight: 700; }
+.confirm-content p { margin-top: 9px; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+.confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 19px; }
+.confirm-actions .btn { min-height: 50px; font-size: 14.5px; }
+
+.rules-section { padding: 15px 0 0; margin-top: 15px; border-top: 1px solid var(--line-soft); }
+.rules-section:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.rules-section h3 { display: flex; align-items: baseline; gap: 8px; font-family: var(--font-serif); font-size: 17px; line-height: 1.45; font-weight: 700; }
+.rules-section h3 .rule-no { font-family: var(--font-de); color: var(--green-mid); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+.rules-section p, .rules-section li { font-size: 13px; line-height: 1.75; color: #4d5d54; }
+.rules-section p { margin-top: 5px; }
+.rules-section p + p { margin-top: 3px; }
+.rules-section b { color: var(--ink); font-weight: 700; }
+.rules-section ul { margin-top: 5px; }
+.rules-section li { position: relative; padding-left: 15px; }
+.rules-section li::before { content: "·"; position: absolute; left: 3px; top: 0; font-weight: 700; color: var(--green-mid); }
+.rules-section .rule-em { color: var(--green); font-weight: 700; }
+.rules-section .rule-tag {
+  display: inline-block; margin: 0 3px 3px 0; padding: 1px 7px; border-radius: 6px;
+  background: #f5f0e4; color: #665b46; font-size: 11.5px; font-weight: 600;
+}
+.rules-danger { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.rules-danger .btn { min-height: 45px; font-size: 13.5px; border-radius: 12px; }
+.rules-foot { margin-top: 12px; font-size: 11px; line-height: 1.6; color: var(--muted); }
+
+.list-count-note { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.6; }
+.list-rows { display: flex; flex-direction: column; gap: 8px; }
+.list-row {
+  display: flex; align-items: center; gap: 10px; padding: 11px 10px 11px 12px;
+  border: 1px solid var(--line-soft); border-radius: 13px; background: #fbf8f0;
+}
+.list-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.list-main strong { font-family: var(--font-de); font-size: 15.5px; line-height: 1.4; font-weight: 700; overflow-wrap: anywhere; }
+.list-main .list-zh { font-size: 12.5px; line-height: 1.45; color: #5c695f; overflow-wrap: anywhere; }
+.list-main .list-meta { font-size: 10.5px; line-height: 1.4; color: #8a9288; }
+.list-remove {
+  flex: 0 0 auto; min-height: 38px; padding: 6px 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: #fffdf7; color: var(--muted); font-size: 12px; font-weight: 600; line-height: 1.3;
+}
+.list-remove:active { background: #f1ecdf; }
+.empty-list { padding: 24px 8px 29px; text-align: center; }
+.empty-list strong { display: block; font-family: var(--font-serif); font-size: 20px; font-weight: 700; }
+.empty-list p { margin-top: 6px; font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+.toast {
+  position: fixed; z-index: 80; left: 50%; bottom: calc(23px + var(--safe-bottom));
+  width: max-content; max-width: min(87vw, 420px); padding: 10px 15px;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+  border-radius: 99px; background: #203b31; color: #fffdf7;
+  font-size: 13px; font-weight: 500; line-height: 1.5; text-align: center;
+  box-shadow: 0 12px 34px rgba(15, 35, 27, 0.25);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (min-width: 580px) {
+  .filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filter-btn { min-height: 88px; }
+  .option-btn { min-height: 62px; padding: 12px 14px; }
+  .modal-backdrop { align-items: center; padding: 30px 18px; }
+  .question-card { padding: 23px 23px 24px; }
+}
+@media (max-width: 350px) {
+  .sp-top { gap: 4px; font-size: 12px; }
+  .sp-left { gap: 5px; }
+  .scope-chip { padding-left: 6px; padding-right: 6px; }
+  .scope-chip .scope-cap { display: none; }
+  .sp-top .sp-score { gap: 5px; font-size: 12px; }
+  .sp-top .sp-score .combo { padding-left: 5px; padding-right: 5px; }
+  .brand-mark { width: 40px; height: 49px; font-size: 18px; }
+  .brand { gap: 9px; }
+  .info-btn { width: 39px; height: 39px; }
+  .hero-card { padding: 17px 14px 13px; }
+  .hero-count strong { font-size: 46px; }
+  .mode-card { gap: 10px; padding: 13px 11px; }
+  .mode-letter { width: 42px; height: 56px; font-size: 27px; }
+  .mode-body strong { font-size: 17px; }
+  .question-card { padding: 15px 13px 17px; }
+  .option-btn { padding: 9px; gap: 8px; }
+  .option-text { font-size: 15.5px; }
+  .review-row { grid-template-columns: 1fr; }
+  .spell-mini { margin-left: 0; flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root" class="modal-root"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><div style="max-width:560px;margin:40px auto;padding:24px;font-family:sans-serif;line-height:1.7;color:#20352e">会展德语背词需要 JavaScript 才能运行。请在 Safari 设置里允许网站运行 JavaScript，然后重新打开这个文件。</div></noscript>
+<script>
+window.__GAME_DATA__ = {"meta":{"title":"会展德语 L3–L4 · 双向背词","version":"1.0","total":233,"source":"《会展德语L3-L4复习题库.docx》二、双向词汇","counts":{"课堂笔记":165,"课本词栏":27,"听说补充":41,"L3":117,"L4":116,"short":190,"long":43,"core":47},"coreRule":"课本词栏 27 条 + 简答题第 5、9 题课堂笔记关键词（同词其他出处一并计入），共 47 条。"},"words":[{"id":"w001","index":1,"de":"erschöpfen","grammar":"vt.","noun":false,"source":"课本词栏","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"详细阐述；耗尽","gloss":"详细阐述；耗尽","usage":"","answers":["erschöpfen"],"chunks":[],"core":true,"rawDe":"erschöpfen (vt.)","rawZh":"详细阐述；耗尽","order":1,"sourceRank":1,"display":"erschöpfen (vt.)","needsArticleHint":false,"distractors":["w033","w084","w049"]},{"id":"w002","index":2,"de":"horten","grammar":"vt.","noun":false,"source":"课本词栏","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"储藏，囤积","gloss":"储藏，囤积","usage":"","answers":["horten"],"chunks":[],"core":true,"rawDe":"horten (vt.)","rawZh":"储藏，囤积","order":2,"sourceRank":1,"display":"horten (vt.)","needsArticleHint":false,"distractors":["w205","w194","w215"]},{"id":"w003","index":3,"de":"fokussieren","grammar":"vt.","noun":false,"source":"课本词栏","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"聚焦，集中","gloss":"聚焦，集中","usage":"","answers":["fokussieren"],"chunks":[],"core":true,"rawDe":"fokussieren (vt.)","rawZh":"聚焦，集中","order":3,"sourceRank":1,"display":"fokussieren (vt.)","needsArticleHint":false,"distractors":["w195","w121","w188"]},{"id":"w004","index":4,"de":"zigfach","grammar":"adj.","noun":false,"source":"课本词栏","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"多倍的，很多次的","gloss":"多倍的，很多次的","usage":"","answers":["zigfach"],"chunks":[],"core":true,"rawDe":"zigfach (adj.)","rawZh":"多倍的，很多次的","order":4,"sourceRank":1,"display":"zigfach (adj.)","needsArticleHint":false,"distractors":["w114","w229","w086"]},{"id":"w005","index":5,"de":"schlummern","grammar":"vi.","noun":false,"source":"课本词栏","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"微睡；潜藏，被搁置","gloss":"微睡；潜藏，被搁置","usage":"","answers":["schlummern"],"chunks":[],"core":true,"rawDe":"schlummern (vi.)","rawZh":"微睡；潜藏，被搁置","order":5,"sourceRank":1,"display":"schlummern (vi.)","needsArticleHint":false,"distractors":["w158","w092","w139"]},{"id":"w006","index":6,"de":"sukzessiv","grammar":"adj.","noun":false,"source":"课本词栏","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"逐渐的，逐步的","gloss":"逐渐的，逐步的","usage":"","answers":["sukzessiv"],"chunks":[],"core":true,"rawDe":"sukzessiv (adj.)","rawZh":"逐渐的，逐步的","order":6,"sourceRank":1,"display":"sukzessiv (adj.)","needsArticleHint":false,"distractors":["w043","w032","w065"]},{"id":"w007","index":7,"de":"jemandem (D) etwas (A) zusprechen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"long","typeLabel":"长短语/句子","zh":"把某物赋予某人；认为某物具有……","gloss":"把某物赋予某人；认为某物具有……","usage":"","answers":[],"chunks":["jemandem (D)","etwas (A)","zusprechen"],"core":false,"rawDe":"jemandem (D) etwas (A) zusprechen","rawZh":"把某物赋予某人；认为某物具有……","order":7,"sourceRank":0,"display":"jemandem (D) etwas (A) zusprechen","needsArticleHint":false,"distractors":["w011","w091","w194"]},{"id":"w008","index":8,"de":"zu … verleiten","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"long","typeLabel":"长短语/句子","zh":"诱使、促使（做某事）","gloss":"诱使、促使（做某事）","usage":"","answers":[],"chunks":["zu","…","verleiten"],"core":false,"rawDe":"zu … verleiten","rawZh":"诱使、促使（做某事）","order":8,"sourceRank":0,"display":"zu … verleiten","needsArticleHint":false,"distractors":["w200","w020","w148"]},{"id":"w009","index":9,"de":"der Vertrieb","grammar":"m.","noun":true,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"销售（部门）","gloss":"销售（部门）","usage":"","answers":["der Vertrieb"],"chunks":[],"core":false,"rawDe":"Vertrieb (m.)","rawZh":"销售（部门）","order":9,"sourceRank":0,"display":"der Vertrieb","needsArticleHint":true,"distractors":["w202","w058","w021"]},{"id":"w010","index":10,"de":"ausschließlich","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"仅仅，完全","gloss":"仅仅，完全","usage":"","answers":["ausschließlich"],"chunks":[],"core":false,"rawDe":"ausschließlich","rawZh":"仅仅，完全","order":10,"sourceRank":0,"display":"ausschließlich","needsArticleHint":false,"distractors":["w146","w136","w012"]},{"id":"w011","index":11,"de":"auf … ausrichten","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"long","typeLabel":"长短语/句子","zh":"使面向、对准……；侧重于……","gloss":"使面向、对准……；侧重于……","usage":"","answers":[],"chunks":["auf","…","ausrichten"],"core":false,"rawDe":"auf … ausrichten","rawZh":"使面向、对准……；侧重于……","order":11,"sourceRank":0,"display":"auf … ausrichten","needsArticleHint":false,"distractors":["w097","w030","w017"]},{"id":"w012","index":12,"de":"nennenswert","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"值得一提的，显著的","gloss":"值得一提的，显著的","usage":"","answers":["nennenswert"],"chunks":[],"core":false,"rawDe":"nennenswert","rawZh":"值得一提的，显著的","order":12,"sourceRank":0,"display":"nennenswert","needsArticleHint":false,"distractors":["w005","w055","w112"]},{"id":"w013","index":13,"de":"sich erschöpfen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"耗尽；仅限于（in + D）","gloss":"耗尽；仅限于（in + D）","usage":"","answers":["sich erschöpfen"],"chunks":[],"core":false,"rawDe":"sich erschöpfen","rawZh":"耗尽；仅限于（in + D）","order":13,"sourceRank":0,"display":"sich erschöpfen","needsArticleHint":false,"distractors":["w199","w023","w043"]},{"id":"w014","index":14,"de":"in der Regel","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"通常，一般","gloss":"通常，一般","usage":"","answers":["in der Regel"],"chunks":[],"core":false,"rawDe":"in der Regel","rawZh":"通常，一般","order":14,"sourceRank":0,"display":"in der Regel","needsArticleHint":false,"distractors":["w208","w063","w139"]},{"id":"w015","index":15,"de":"ansonsten","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"此外；否则","gloss":"此外；否则","usage":"","answers":["ansonsten"],"chunks":[],"core":false,"rawDe":"ansonsten","rawZh":"此外；否则","order":15,"sourceRank":0,"display":"ansonsten","needsArticleHint":false,"distractors":["w103","w173","w133"]},{"id":"w016","index":16,"de":"sich auf … fokussieren","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"long","typeLabel":"长短语/句子","zh":"专注于……，把重点放在……","gloss":"专注于……，把重点放在……","usage":"","answers":[],"chunks":["sich","auf","…","fokussieren"],"core":false,"rawDe":"sich auf … fokussieren","rawZh":"专注于……，把重点放在……","order":16,"sourceRank":0,"display":"sich auf … fokussieren","needsArticleHint":false,"distractors":["w104","w109","w033"]},{"id":"w017","index":17,"de":"gelassen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"从容的，镇定的","gloss":"从容的，镇定的","usage":"","answers":["gelassen"],"chunks":[],"core":false,"rawDe":"gelassen","rawZh":"从容的，镇定的","order":17,"sourceRank":0,"display":"gelassen","needsArticleHint":false,"distractors":["w168","w189","w050"]},{"id":"w018","index":18,"de":"die Sache von jemandem sein","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"long","typeLabel":"长短语/句子","zh":"是某人的事，由某人负责","gloss":"是某人的事，由某人负责","usage":"","answers":[],"chunks":["die Sache","von jemandem","sein"],"core":false,"rawDe":"Sache (f.) von jemandem sein","rawZh":"是某人的事，由某人负责","order":18,"sourceRank":0,"display":"die Sache von jemandem sein","needsArticleHint":true,"distractors":["w001","w126","w028"]},{"id":"w019","index":19,"de":"sich bemühen um","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"努力争取……，致力于……","gloss":"努力争取……，致力于……","usage":"","answers":["sich bemühen um"],"chunks":[],"core":false,"rawDe":"sich bemühen um","rawZh":"努力争取……，致力于……","order":19,"sourceRank":0,"display":"sich bemühen um","needsArticleHint":false,"distractors":["w024","w227","w021"]},{"id":"w020","index":20,"de":"Das war's auch schon.","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"long","typeLabel":"长短语/句子","zh":"也就这些了；到此为止。","gloss":"也就这些了；到此为止。","usage":"","answers":[],"chunks":["Das","war's","auch","schon."],"core":false,"rawDe":"Das war's auch schon.","rawZh":"也就这些了；到此为止。","order":20,"sourceRank":0,"display":"Das war's auch schon.","needsArticleHint":false,"distractors":["w023","w165","w112"]},{"id":"w021","index":21,"de":"überstehen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"度过，挺过，熬过","gloss":"度过，挺过，熬过","usage":"","answers":["überstehen"],"chunks":[],"core":false,"rawDe":"überstehen","rawZh":"度过，挺过，熬过","order":21,"sourceRank":0,"display":"überstehen","needsArticleHint":false,"distractors":["w024","w087","w178"]},{"id":"w022","index":22,"de":"urlaubsreif","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"疲惫不堪的，该休假的","gloss":"疲惫不堪的，该休假的","usage":"","answers":["urlaubsreif"],"chunks":[],"core":false,"rawDe":"urlaubsreif","rawZh":"疲惫不堪的，该休假的","order":22,"sourceRank":0,"display":"urlaubsreif","needsArticleHint":false,"distractors":["w063","w201","w093"]},{"id":"w023","index":23,"de":"das Tagesgeschäft","grammar":"n.","noun":true,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"日常业务","gloss":"日常业务","usage":"","answers":["das Tagesgeschäft"],"chunks":[],"core":false,"rawDe":"Tagesgeschäft (n.)","rawZh":"日常业务","order":23,"sourceRank":0,"display":"das Tagesgeschäft","needsArticleHint":true,"distractors":["w151","w192","w013"]},{"id":"w024","index":24,"de":"angeblich","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"据称，据说","gloss":"据称，据说","usage":"","answers":["angeblich"],"chunks":[],"core":false,"rawDe":"angeblich","rawZh":"据称，据说","order":24,"sourceRank":0,"display":"angeblich","needsArticleHint":false,"distractors":["w019","w070","w022"]},{"id":"w025","index":25,"de":"jemandem Zeit lassen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"给某人时间","gloss":"给某人时间","usage":"","answers":["jemandem Zeit lassen"],"chunks":[],"core":false,"rawDe":"jemandem Zeit lassen","rawZh":"给某人时间","order":25,"sourceRank":0,"display":"jemandem Zeit lassen","needsArticleHint":false,"distractors":["w208","w141","w196"]},{"id":"w026","index":26,"de":"intensiv","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"密集的，深入的","gloss":"密集的，深入的","usage":"","answers":["intensiv"],"chunks":[],"core":false,"rawDe":"intensiv","rawZh":"密集的，深入的","order":26,"sourceRank":0,"display":"intensiv","needsArticleHint":false,"distractors":["w225","w213","w189"]},{"id":"w027","index":27,"de":"schlummern","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"沉睡；潜藏，被搁置","gloss":"沉睡；潜藏，被搁置","usage":"","answers":["schlummern"],"chunks":[],"core":false,"rawDe":"schlummern","rawZh":"沉睡；潜藏，被搁置","order":27,"sourceRank":0,"display":"schlummern","needsArticleHint":false,"distractors":["w171","w149","w141"]},{"id":"w028","index":28,"de":"abarbeiten","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"处理完，逐项完成","gloss":"处理完，逐项完成","usage":"","answers":["abarbeiten"],"chunks":[],"core":false,"rawDe":"abarbeiten","rawZh":"处理完，逐项完成","order":28,"sourceRank":0,"display":"abarbeiten","needsArticleHint":false,"distractors":["w110","w124","w179"]},{"id":"w029","index":29,"de":"horten","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"囤积，储藏","gloss":"囤积，储藏","usage":"","answers":["horten"],"chunks":[],"core":false,"rawDe":"horten","rawZh":"囤积，储藏","order":29,"sourceRank":0,"display":"horten","needsArticleHint":false,"distractors":["w062","w135","w120"]},{"id":"w030","index":30,"de":"beanspruchen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"需要，占用","gloss":"需要，占用","usage":"","answers":["beanspruchen"],"chunks":[],"core":false,"rawDe":"beanspruchen","rawZh":"需要，占用","order":30,"sourceRank":0,"display":"beanspruchen","needsArticleHint":false,"distractors":["w229","w014","w227"]},{"id":"w031","index":31,"de":"die Weichen stellen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"铺路，设置为……做好准备","gloss":"铺路，设置为……做好准备","usage":"","answers":["die Weichen stellen"],"chunks":[],"core":false,"rawDe":"die Weichen stellen","rawZh":"铺路，设置为……做好准备","order":31,"sourceRank":0,"display":"die Weichen stellen","needsArticleHint":true,"distractors":["w034","w208","w225"]},{"id":"w032","index":32,"de":"die Identifizierung, die Qualifizierung","grammar":"","noun":true,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"识别；资格审查／筛选","gloss":"识别；资格审查／筛选","usage":"","answers":["die Identifizierung, die Qualifizierung"],"chunks":[],"core":false,"rawDe":"Identifizierung, Qualifizierung","rawZh":"识别；资格审查／筛选","order":32,"sourceRank":0,"display":"die Identifizierung, die Qualifizierung","needsArticleHint":true,"distractors":["w098","w104","w159"]},{"id":"w033","index":33,"de":"die Umwandlung von … in …","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"long","typeLabel":"长短语/句子","zh":"从……向……的转化","gloss":"从……向……的转化","usage":"","answers":[],"chunks":["die Umwandlung","von","…","in","…"],"core":false,"rawDe":"die Umwandlung von … in …","rawZh":"从……向……的转化","order":33,"sourceRank":0,"display":"die Umwandlung von … in …","needsArticleHint":true,"distractors":["w204","w043","w073"]},{"id":"w034","index":34,"de":"aus diesem Grund","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"因此，出于这个原因","gloss":"因此，出于这个原因","usage":"","answers":["aus diesem Grund"],"chunks":[],"core":false,"rawDe":"aus diesem Grund","rawZh":"因此，出于这个原因","order":34,"sourceRank":0,"display":"aus diesem Grund","needsArticleHint":false,"distractors":["w206","w216","w003"]},{"id":"w035","index":35,"de":"eine auf Firmenbedürfnisse zugeschnittene Zeitachse","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"long","typeLabel":"长短语/句子","zh":"根据企业需求量身定制的时间轴","gloss":"根据企业需求量身定制的时间轴","usage":"","answers":[],"chunks":["eine","auf Firmenbedürfnisse","zugeschnittene","Zeitachse"],"core":false,"rawDe":"eine auf Firmenbedürfnisse zugeschnittene Zeitachse","rawZh":"根据企业需求量身定制的时间轴","order":35,"sourceRank":0,"display":"eine auf Firmenbedürfnisse zugeschnittene Zeitachse","needsArticleHint":true,"distractors":["w116","w013","w087"]},{"id":"w036","index":36,"de":"der verbindliche Zeitrahmen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"具有约束力的时间框架","gloss":"具有约束力的时间框架","usage":"","answers":["der verbindliche Zeitrahmen"],"chunks":[],"core":false,"rawDe":"der verbindliche Zeitrahmen","rawZh":"具有约束力的时间框架","order":36,"sourceRank":0,"display":"der verbindliche Zeitrahmen","needsArticleHint":true,"distractors":["w218","w133","w028"]},{"id":"w037","index":37,"de":"vorgeben","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"规定，设定，确定","gloss":"规定，设定，确定","usage":"","answers":["vorgeben"],"chunks":[],"core":false,"rawDe":"vorgeben","rawZh":"规定，设定，确定","order":37,"sourceRank":0,"display":"vorgeben","needsArticleHint":false,"distractors":["w114","w001","w214"]},{"id":"w038","index":38,"de":"sukzessiv","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"逐步的，逐渐的","gloss":"逐步的，逐渐的","usage":"","answers":["sukzessiv"],"chunks":[],"core":false,"rawDe":"sukzessiv","rawZh":"逐步的，逐渐的","order":38,"sourceRank":0,"display":"sukzessiv","needsArticleHint":false,"distractors":["w211","w027","w167"]},{"id":"w039","index":39,"de":"bedürfen","grammar":"+ G","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"需要（+第二格）","gloss":"需要（+第二格）","usage":"","answers":["bedürfen"],"chunks":[],"core":false,"rawDe":"bedürfen (+ G)","rawZh":"需要（+第二格）","order":39,"sourceRank":0,"display":"bedürfen (+ G)","needsArticleHint":false,"distractors":["w040","w211","w017"]},{"id":"w040","index":40,"de":"integral","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"不可或缺的，不可分割的","gloss":"不可或缺的，不可分割的","usage":"","answers":["integral"],"chunks":[],"core":false,"rawDe":"integral","rawZh":"不可或缺的，不可分割的","order":40,"sourceRank":0,"display":"integral","needsArticleHint":false,"distractors":["w122","w180","w101"]},{"id":"w041","index":41,"de":"übergeordnet","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"高一级的，总体的，统领全局的","gloss":"高一级的，总体的，统领全局的","usage":"","answers":["übergeordnet"],"chunks":[],"core":false,"rawDe":"übergeordnet","rawZh":"高一级的，总体的，统领全局的","order":41,"sourceRank":0,"display":"übergeordnet","needsArticleHint":false,"distractors":["w018","w120","w116"]},{"id":"w042","index":42,"de":"einteilen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"划分，分成","gloss":"划分，分成","usage":"","answers":["einteilen"],"chunks":[],"core":false,"rawDe":"einteilen","rawZh":"划分，分成","order":42,"sourceRank":0,"display":"einteilen","needsArticleHint":false,"distractors":["w210","w016","w172"]},{"id":"w043","index":43,"de":"abstimmen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3A","type":"short","typeLabel":"单词/短词组","zh":"协调，使相配；投票","gloss":"协调，使相配；投票","usage":"","answers":["abstimmen"],"chunks":[],"core":false,"rawDe":"abstimmen","rawZh":"协调，使相配；投票","order":43,"sourceRank":0,"display":"abstimmen","needsArticleHint":false,"distractors":["w010","w219","w074"]},{"id":"w044","index":44,"de":"flankieren","grammar":"vt.","noun":false,"source":"课本词栏","level":"L3","unit":"L3B","type":"short","typeLabel":"单词/短词组","zh":"位于两侧；配合、辅助","gloss":"位于两侧；配合、辅助","usage":"","answers":["flankieren"],"chunks":[],"core":true,"rawDe":"flankieren (vt.)","rawZh":"位于两侧；配合、辅助","order":44,"sourceRank":1,"display":"flankieren (vt.)","needsArticleHint":false,"distractors":["w034","w205","w106"]},{"id":"w045","index":45,"de":"von … abhängen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3B","type":"long","typeLabel":"长短语/句子","zh":"取决于……","gloss":"取决于……","usage":"","answers":[],"chunks":["von","…","abhängen"],"core":false,"rawDe":"von … abhängen","rawZh":"取决于……","order":45,"sourceRank":0,"display":"von … abhängen","needsArticleHint":false,"distractors":["w208","w063","w070"]},{"id":"w046","index":46,"de":"sämtlich","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3B","type":"short","typeLabel":"单词/短词组","zh":"全部的，所有的","gloss":"全部的，所有的","usage":"","answers":["sämtlich"],"chunks":[],"core":false,"rawDe":"sämtlich","rawZh":"全部的，所有的","order":46,"sourceRank":0,"display":"sämtlich","needsArticleHint":false,"distractors":["w078","w158","w149"]},{"id":"w047","index":47,"de":"nachfolgend","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3B","type":"short","typeLabel":"单词/短词组","zh":"接下来的，下列的","gloss":"接下来的，下列的","usage":"","answers":["nachfolgend"],"chunks":[],"core":false,"rawDe":"nachfolgend","rawZh":"接下来的，下列的","order":47,"sourceRank":0,"display":"nachfolgend","needsArticleHint":false,"distractors":["w145","w062","w111"]},{"id":"w048","index":48,"de":"es sei denn","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3B","type":"short","typeLabel":"单词/短词组","zh":"除非","gloss":"除非","usage":"","answers":["es sei denn"],"chunks":[],"core":true,"rawDe":"es sei denn","rawZh":"除非","order":48,"sourceRank":0,"display":"es sei denn","needsArticleHint":false,"distractors":["w031","w116","w109"]},{"id":"w049","index":49,"de":"über … verfügen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3B","type":"long","typeLabel":"长短语/句子","zh":"拥有，具备……","gloss":"拥有，具备……","usage":"","answers":[],"chunks":["über","…","verfügen"],"core":false,"rawDe":"über … verfügen","rawZh":"拥有，具备……","order":49,"sourceRank":0,"display":"über … verfügen","needsArticleHint":false,"distractors":["w093","w167","w004"]},{"id":"w050","index":50,"de":"operativ","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3B","type":"short","typeLabel":"单词/短词组","zh":"执行层面的，操作性的","gloss":"执行层面的，操作性的","usage":"","answers":["operativ"],"chunks":[],"core":false,"rawDe":"operativ","rawZh":"执行层面的，操作性的","order":50,"sourceRank":0,"display":"operativ","needsArticleHint":false,"distractors":["w006","w228","w202"]},{"id":"w051","index":51,"de":"die für die Zielerreichung erforderliche Umsetzungsstrategie","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3B","type":"long","typeLabel":"长短语/句子","zh":"为实现目标所必需的实施方案／实施战略","gloss":"为实现目标所必需的实施方案／实施战略","usage":"","answers":[],"chunks":["die","für die Zielerreichung","erforderliche","Umsetzungsstrategie"],"core":false,"rawDe":"die für die Zielerreichung erforderliche Umsetzungsstrategie","rawZh":"为实现目标所必需的实施方案／实施战略","order":51,"sourceRank":0,"display":"die für die Zielerreichung erforderliche Umsetzungsstrategie","needsArticleHint":true,"distractors":["w079","w144","w084"]},{"id":"w052","index":52,"de":"Vertriebsteam einbinden","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3B","type":"short","typeLabel":"单词/短词组","zh":"让销售团队参与进来","gloss":"让销售团队参与进来","usage":"","answers":["Vertriebsteam einbinden"],"chunks":[],"core":false,"rawDe":"Vertriebsteam einbinden","rawZh":"让销售团队参与进来","order":52,"sourceRank":0,"display":"Vertriebsteam einbinden","needsArticleHint":false,"distractors":["w108","w218","w140"]},{"id":"w053","index":53,"de":"sicherstellen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3B","type":"short","typeLabel":"单词/短词组","zh":"确保","gloss":"确保","usage":"","answers":["sicherstellen"],"chunks":[],"core":false,"rawDe":"sicherstellen","rawZh":"确保","order":53,"sourceRank":0,"display":"sicherstellen","needsArticleHint":false,"distractors":["w218","w130","w015"]},{"id":"w054","index":54,"de":"agieren","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3B","type":"short","typeLabel":"单词/短词组","zh":"行动，施展","gloss":"行动，施展","usage":"","answers":["agieren"],"chunks":[],"core":false,"rawDe":"agieren","rawZh":"行动，施展","order":54,"sourceRank":0,"display":"agieren","needsArticleHint":false,"distractors":["w200","w142","w159"]},{"id":"w055","index":55,"de":"gute Laune verbreiten","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3B","type":"short","typeLabel":"单词/短词组","zh":"传播好情绪，营造好气氛","gloss":"传播好情绪，营造好气氛","usage":"","answers":["gute Laune verbreiten"],"chunks":[],"core":false,"rawDe":"gute Laune verbreiten","rawZh":"传播好情绪，营造好气氛","order":55,"sourceRank":0,"display":"gute Laune verbreiten","needsArticleHint":false,"distractors":["w206","w219","w112"]},{"id":"w056","index":56,"de":"sich über etwas Gedanken machen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3B","type":"long","typeLabel":"长短语/句子","zh":"对某事进行思考","gloss":"对某事进行思考","usage":"","answers":[],"chunks":["sich","über etwas","Gedanken","machen"],"core":false,"rawDe":"sich über etwas Gedanken machen","rawZh":"对某事进行思考","order":56,"sourceRank":0,"display":"sich über etwas Gedanken machen","needsArticleHint":false,"distractors":["w113","w181","w173"]},{"id":"w057","index":57,"de":"fixiert","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3B","type":"short","typeLabel":"单词/短词组","zh":"固定的，确定的","gloss":"固定的，确定的","usage":"","answers":["fixiert"],"chunks":[],"core":false,"rawDe":"fixiert","rawZh":"固定的，确定的","order":57,"sourceRank":0,"display":"fixiert","needsArticleHint":false,"distractors":["w195","w069","w117"]},{"id":"w058","index":58,"de":"die Budgetvorgabe","grammar":"f.","noun":true,"source":"课堂笔记","level":"L3","unit":"L3B","type":"short","typeLabel":"单词/短词组","zh":"预算指标，预算规定","gloss":"预算指标，预算规定","usage":"","answers":["die Budgetvorgabe"],"chunks":[],"core":false,"rawDe":"Budgetvorgabe (f.)","rawZh":"预算指标，预算规定","order":58,"sourceRank":0,"display":"die Budgetvorgabe","needsArticleHint":true,"distractors":["w186","w086","w183"]},{"id":"w059","index":59,"de":"schleusen","grammar":"vt.","noun":false,"source":"课本词栏","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"使通过；引入","gloss":"使通过；引入","usage":"","answers":["schleusen"],"chunks":[],"core":true,"rawDe":"schleusen (vt.)","rawZh":"使通过；引入","order":59,"sourceRank":1,"display":"schleusen (vt.)","needsArticleHint":false,"distractors":["w096","w157","w069"]},{"id":"w060","index":60,"de":"rattern","grammar":"vi.","noun":false,"source":"课本词栏","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"发出咯咯声；连珠炮似地说","gloss":"发出咯咯声；连珠炮似地说","usage":"","answers":["rattern"],"chunks":[],"core":true,"rawDe":"rattern (vi.)","rawZh":"发出咯咯声；连珠炮似地说","order":60,"sourceRank":1,"display":"rattern (vi.)","needsArticleHint":false,"distractors":["w173","w023","w029"]},{"id":"w061","index":61,"de":"versiert","grammar":"adj.","noun":false,"source":"课本词栏","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"精通的，有经验的","gloss":"精通的，有经验的","usage":"","answers":["versiert"],"chunks":[],"core":true,"rawDe":"versiert (adj.)","rawZh":"精通的，有经验的","order":61,"sourceRank":1,"display":"versiert (adj.)","needsArticleHint":false,"distractors":["w052","w198","w023"]},{"id":"w062","index":62,"de":"das Anliegen","grammar":"n.","noun":true,"source":"课本词栏","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"关切的事，诉求，请求","gloss":"关切的事，诉求，请求","usage":"","answers":["das Anliegen"],"chunks":[],"core":true,"rawDe":"Anliegen (n.)","rawZh":"关切的事，诉求，请求","order":62,"sourceRank":1,"display":"das Anliegen","needsArticleHint":true,"distractors":["w219","w173","w078"]},{"id":"w063","index":63,"de":"versiert","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"精通的，有经验的","gloss":"精通的，有经验的","usage":"","answers":["versiert"],"chunks":[],"core":false,"rawDe":"versiert","rawZh":"精通的，有经验的","order":63,"sourceRank":0,"display":"versiert","needsArticleHint":false,"distractors":["w126","w089","w139"]},{"id":"w064","index":64,"de":"sich einer Sache (G) bedienen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"long","typeLabel":"长短语/句子","zh":"使用、借助某物","gloss":"使用、借助某物","usage":"","answers":[],"chunks":["sich","einer Sache (G)","bedienen"],"core":false,"rawDe":"sich einer Sache (G) bedienen","rawZh":"使用、借助某物","order":64,"sourceRank":0,"display":"sich einer Sache (G) bedienen","needsArticleHint":false,"distractors":["w026","w229","w173"]},{"id":"w065","index":65,"de":"jemanden ins Gespräch ziehen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"long","typeLabel":"长短语/句子","zh":"把某人引入交谈","gloss":"把某人引入交谈","usage":"","answers":[],"chunks":["jemanden","ins Gespräch","ziehen"],"core":false,"rawDe":"jemanden ins Gespräch ziehen","rawZh":"把某人引入交谈","order":65,"sourceRank":0,"display":"jemanden ins Gespräch ziehen","needsArticleHint":false,"distractors":["w064","w037","w111"]},{"id":"w066","index":66,"de":"grob","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"大致地，粗略地","gloss":"大致地，粗略地","usage":"","answers":["grob"],"chunks":[],"core":false,"rawDe":"grob","rawZh":"大致地，粗略地","order":66,"sourceRank":0,"display":"grob","needsArticleHint":false,"distractors":["w189","w080","w044"]},{"id":"w067","index":67,"de":"einordnen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"归类，判断","gloss":"归类，判断","usage":"","answers":["einordnen"],"chunks":[],"core":false,"rawDe":"einordnen","rawZh":"归类，判断","order":67,"sourceRank":0,"display":"einordnen","needsArticleHint":false,"distractors":["w059","w152","w015"]},{"id":"w068","index":68,"de":"es gelingt jemandem, zu + Inf.","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"long","typeLabel":"长短语/句子","zh":"某人成功做到……","gloss":"某人成功做到……","usage":"","answers":[],"chunks":["es","gelingt","jemandem,","zu + Inf."],"core":false,"rawDe":"es gelingt jemandem, zu + Inf.","rawZh":"某人成功做到……","order":68,"sourceRank":0,"display":"es gelingt jemandem, zu + Inf.","needsArticleHint":false,"distractors":["w167","w230","w132"]},{"id":"w069","index":69,"de":"die Spreu vom Weizen trennen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"long","typeLabel":"长短语/句子","zh":"区分优劣，去粗取精","gloss":"区分优劣，去粗取精","usage":"","answers":[],"chunks":["die Spreu","vom Weizen","trennen"],"core":false,"rawDe":"die Spreu vom Weizen trennen","rawZh":"区分优劣，去粗取精","order":69,"sourceRank":0,"display":"die Spreu vom Weizen trennen","needsArticleHint":true,"distractors":["w198","w197","w171"]},{"id":"w070","index":70,"de":"von … halten","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"long","typeLabel":"长短语/句子","zh":"对……有某种看法","gloss":"对……有某种看法","usage":"","answers":[],"chunks":["von","…","halten"],"core":false,"rawDe":"von … halten","rawZh":"对……有某种看法","order":70,"sourceRank":0,"display":"von … halten","needsArticleHint":false,"distractors":["w168","w124","w062"]},{"id":"w071","index":71,"de":"das Potenzial","grammar":"n.","noun":true,"source":"课堂笔记","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"潜力","gloss":"潜力","usage":"","answers":["das Potenzial"],"chunks":[],"core":false,"rawDe":"Potenzial (n.)","rawZh":"潜力","order":71,"sourceRank":0,"display":"das Potenzial","needsArticleHint":true,"distractors":["w004","w214","w059"]},{"id":"w072","index":72,"de":"in der Hand behalten","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"long","typeLabel":"长短语/句子","zh":"掌握在手中，掌控","gloss":"掌握在手中，掌控","usage":"","answers":[],"chunks":["in","der Hand","behalten"],"core":false,"rawDe":"in der Hand behalten","rawZh":"掌握在手中，掌控","order":72,"sourceRank":0,"display":"in der Hand behalten","needsArticleHint":false,"distractors":["w114","w202","w149"]},{"id":"w073","index":73,"de":"zielführend","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"有明确目标的，能有效推进的","gloss":"有明确目标的，能有效推进的","usage":"","answers":["zielführend"],"chunks":[],"core":false,"rawDe":"zielführend","rawZh":"有明确目标的，能有效推进的","order":73,"sourceRank":0,"display":"zielführend","needsArticleHint":false,"distractors":["w154","w201","w204"]},{"id":"w074","index":74,"de":"in Erfahrung bringen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"了解到，打听到","gloss":"了解到，打听到","usage":"","answers":["in Erfahrung bringen"],"chunks":[],"core":false,"rawDe":"in Erfahrung bringen","rawZh":"了解到，打听到","order":74,"sourceRank":0,"display":"in Erfahrung bringen","needsArticleHint":false,"distractors":["w219","w131","w025"]},{"id":"w075","index":75,"de":"jemandem drückt der Schuh","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"long","typeLabel":"长短语/句子","zh":"某人犯难、有痛点","gloss":"某人犯难、有痛点","usage":"","answers":[],"chunks":["jemandem","drückt","der Schuh"],"core":false,"rawDe":"jemandem drückt der Schuh","rawZh":"某人犯难、有痛点","order":75,"sourceRank":0,"display":"jemandem drückt der Schuh","needsArticleHint":false,"distractors":["w169","w125","w059"]},{"id":"w076","index":76,"de":"beschleunigen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"加速","gloss":"加速","usage":"","answers":["beschleunigen"],"chunks":[],"core":false,"rawDe":"beschleunigen","rawZh":"加速","order":76,"sourceRank":0,"display":"beschleunigen","needsArticleHint":false,"distractors":["w030","w127","w131"]},{"id":"w077","index":77,"de":"das Prinzip einhalten","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"遵守原则","gloss":"遵守原则","usage":"","answers":["das Prinzip einhalten"],"chunks":[],"core":false,"rawDe":"das Prinzip einhalten","rawZh":"遵守原则","order":77,"sourceRank":0,"display":"das Prinzip einhalten","needsArticleHint":true,"distractors":["w146","w141","w009"]},{"id":"w078","index":78,"de":"implizieren","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"意味着，暗含","gloss":"意味着，暗含","usage":"","answers":["implizieren"],"chunks":[],"core":false,"rawDe":"implizieren","rawZh":"意味着，暗含","order":78,"sourceRank":0,"display":"implizieren","needsArticleHint":false,"distractors":["w064","w004","w172"]},{"id":"w079","index":79,"de":"jemanden begeistern","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"激发某人的热情，使着迷","gloss":"激发某人的热情，使着迷","usage":"","answers":["jemanden begeistern"],"chunks":[],"core":false,"rawDe":"jemanden begeistern","rawZh":"激发某人的热情，使着迷","order":79,"sourceRank":0,"display":"jemanden begeistern","needsArticleHint":false,"distractors":["w117","w023","w161"]},{"id":"w080","index":80,"de":"geschickt","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"巧妙的；熟练的","gloss":"巧妙的；熟练的","usage":"","answers":["geschickt"],"chunks":[],"core":false,"rawDe":"geschickt","rawZh":"巧妙的；熟练的","order":80,"sourceRank":0,"display":"geschickt","needsArticleHint":false,"distractors":["w031","w094","w087"]},{"id":"w081","index":81,"de":"einen Monolog halten","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"唱独角戏，独自长篇讲话","gloss":"唱独角戏，独自长篇讲话","usage":"","answers":["einen Monolog halten"],"chunks":[],"core":false,"rawDe":"einen Monolog halten","rawZh":"唱独角戏，独自长篇讲话","order":81,"sourceRank":0,"display":"einen Monolog halten","needsArticleHint":true,"distractors":["w065","w022","w057"]},{"id":"w082","index":82,"de":"runterrattern","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"连珠炮似地背出","gloss":"连珠炮似地背出","usage":"","answers":["runterrattern"],"chunks":[],"core":false,"rawDe":"runterrattern","rawZh":"连珠炮似地背出","order":82,"sourceRank":0,"display":"runterrattern","needsArticleHint":false,"distractors":["w114","w106","w152"]},{"id":"w083","index":83,"de":"das Anliegen","grammar":"n.","noun":true,"source":"课堂笔记","level":"L3","unit":"L3C","type":"short","typeLabel":"单词/短词组","zh":"诉求，关切的事","gloss":"诉求，关切的事","usage":"","answers":["das Anliegen"],"chunks":[],"core":false,"rawDe":"Anliegen (n.)","rawZh":"诉求，关切的事","order":83,"sourceRank":0,"display":"das Anliegen","needsArticleHint":true,"distractors":["w185","w203","w129"]},{"id":"w084","index":84,"de":"abgekämpft","grammar":"adj.","noun":false,"source":"课本词栏","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"劳累的，精疲力竭的","gloss":"劳累的，精疲力竭的","usage":"","answers":["abgekämpft"],"chunks":[],"core":true,"rawDe":"abgekämpft (adj.)","rawZh":"劳累的，精疲力竭的","order":84,"sourceRank":1,"display":"abgekämpft (adj.)","needsArticleHint":false,"distractors":["w042","w117","w024"]},{"id":"w085","index":85,"de":"erübrigen","grammar":"vt.","noun":false,"source":"课本词栏","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"省下，腾出；使多余","gloss":"省下，腾出；使多余","usage":"","answers":["erübrigen"],"chunks":[],"core":true,"rawDe":"erübrigen (vt.)","rawZh":"省下，腾出；使多余","order":85,"sourceRank":1,"display":"erübrigen (vt.)","needsArticleHint":false,"distractors":["w218","w121","w026"]},{"id":"w086","index":86,"de":"der Tribut","grammar":"m.","noun":true,"source":"课本词栏","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"代价；贡品（einen Tribut fordern 索取代价）","gloss":"代价；贡品","usage":"einen Tribut fordern 索取代价","answers":["der Tribut"],"chunks":[],"core":true,"rawDe":"Tribut (m.)","rawZh":"代价；贡品（einen Tribut fordern 索取代价）","order":86,"sourceRank":1,"display":"der Tribut","needsArticleHint":true,"distractors":["w005","w006","w151"]},{"id":"w087","index":87,"de":"sich über … hinweggleichen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"long","typeLabel":"长短语/句子","zh":"在……之间彼此相似","gloss":"在……之间彼此相似","usage":"","answers":[],"chunks":["sich","über","…","hinweggleichen"],"core":false,"rawDe":"sich über … hinweggleichen","rawZh":"在……之间彼此相似","order":87,"sourceRank":0,"display":"sich über … hinweggleichen","needsArticleHint":false,"distractors":["w216","w051","w025"]},{"id":"w088","index":88,"de":"abgekämpft","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"疲惫不堪的","gloss":"疲惫不堪的","usage":"","answers":["abgekämpft"],"chunks":[],"core":false,"rawDe":"abgekämpft","rawZh":"疲惫不堪的","order":88,"sourceRank":0,"display":"abgekämpft","needsArticleHint":false,"distractors":["w089","w002","w219"]},{"id":"w089","index":89,"de":"mit dem guten Vorsatz, etwas zu tun","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"long","typeLabel":"长短语/句子","zh":"怀着做某事的好打算","gloss":"怀着做某事的好打算","usage":"","answers":[],"chunks":["mit dem guten Vorsatz,","etwas","zu","tun"],"core":false,"rawDe":"mit dem guten Vorsatz, etwas zu tun","rawZh":"怀着做某事的好打算","order":89,"sourceRank":0,"display":"mit dem guten Vorsatz, etwas zu tun","needsArticleHint":false,"distractors":["w073","w075","w030"]},{"id":"w090","index":90,"de":"einem Rat folgen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"听从建议","gloss":"听从建议","usage":"","answers":["einem Rat folgen"],"chunks":[],"core":false,"rawDe":"einem Rat folgen","rawZh":"听从建议","order":90,"sourceRank":0,"display":"einem Rat folgen","needsArticleHint":true,"distractors":["w021","w052","w014"]},{"id":"w091","index":91,"de":"nachbearbeiten","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"后续处理，返工补做","gloss":"后续处理，返工补做","usage":"","answers":["nachbearbeiten"],"chunks":[],"core":false,"rawDe":"nachbearbeiten","rawZh":"后续处理，返工补做","order":91,"sourceRank":0,"display":"nachbearbeiten","needsArticleHint":false,"distractors":["w206","w210","w083"]},{"id":"w092","index":92,"de":"arbeitsintensiv, zeitintensiv","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"很费人工的，很耗时的","gloss":"很费人工的，很耗时的","usage":"","answers":["arbeitsintensiv, zeitintensiv"],"chunks":[],"core":false,"rawDe":"arbeitsintensiv, zeitintensiv","rawZh":"很费人工的，很耗时的","order":92,"sourceRank":0,"display":"arbeitsintensiv, zeitintensiv","needsArticleHint":false,"distractors":["w185","w144","w178"]},{"id":"w093","index":93,"de":"sich die Arbeit erleichtern","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"long","typeLabel":"长短语/句子","zh":"让自己的工作变轻松","gloss":"让自己的工作变轻松","usage":"","answers":[],"chunks":["sich","die Arbeit","erleichtern"],"core":false,"rawDe":"sich die Arbeit erleichtern","rawZh":"让自己的工作变轻松","order":93,"sourceRank":0,"display":"sich die Arbeit erleichtern","needsArticleHint":false,"distractors":["w162","w005","w071"]},{"id":"w094","index":94,"de":"anstehend","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"即将到来的，待办的","gloss":"即将到来的，待办的","usage":"","answers":["anstehend"],"chunks":[],"core":false,"rawDe":"anstehend","rawZh":"即将到来的，待办的","order":94,"sourceRank":0,"display":"anstehend","needsArticleHint":false,"distractors":["w184","w113","w123"]},{"id":"w095","index":95,"de":"ablaufen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"（流程）进行、运转","gloss":"（流程）进行、运转","usage":"","answers":["ablaufen"],"chunks":[],"core":false,"rawDe":"ablaufen","rawZh":"（流程）进行、运转","order":95,"sourceRank":0,"display":"ablaufen","needsArticleHint":false,"distractors":["w080","w193","w184"]},{"id":"w096","index":96,"de":"darüber hinaus","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"除此之外，而且","gloss":"除此之外，而且","usage":"","answers":["darüber hinaus"],"chunks":[],"core":false,"rawDe":"darüber hinaus","rawZh":"除此之外，而且","order":96,"sourceRank":0,"display":"darüber hinaus","needsArticleHint":false,"distractors":["w019","w131","w147"]},{"id":"w097","index":97,"de":"eine nahtlose Fortsetzung","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"无缝延续","gloss":"无缝延续","usage":"","answers":["eine nahtlose Fortsetzung"],"chunks":[],"core":false,"rawDe":"eine nahtlose Fortsetzung","rawZh":"无缝延续","order":97,"sourceRank":0,"display":"eine nahtlose Fortsetzung","needsArticleHint":true,"distractors":["w176","w107","w041"]},{"id":"w098","index":98,"de":"hervorragend","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"出色的，极好的","gloss":"出色的，极好的","usage":"","answers":["hervorragend"],"chunks":[],"core":false,"rawDe":"hervorragend","rawZh":"出色的，极好的","order":98,"sourceRank":0,"display":"hervorragend","needsArticleHint":false,"distractors":["w112","w211","w169"]},{"id":"w099","index":99,"de":"manuell","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"手工的，人工的","gloss":"手工的，人工的","usage":"","answers":["manuell"],"chunks":[],"core":false,"rawDe":"manuell","rawZh":"手工的，人工的","order":99,"sourceRank":0,"display":"manuell","needsArticleHint":false,"distractors":["w011","w021","w219"]},{"id":"w100","index":100,"de":"die Erfassung","grammar":"f.","noun":true,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"录入，登记，采集","gloss":"录入，登记，采集","usage":"","answers":["die Erfassung"],"chunks":[],"core":false,"rawDe":"Erfassung (f.)","rawZh":"录入，登记，采集","order":100,"sourceRank":0,"display":"die Erfassung","needsArticleHint":true,"distractors":["w026","w123","w013"]},{"id":"w101","index":101,"de":"sich erübrigen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"变得多余，可以省去","gloss":"变得多余，可以省去","usage":"","answers":["sich erübrigen"],"chunks":[],"core":false,"rawDe":"sich erübrigen","rawZh":"变得多余，可以省去","order":101,"sourceRank":0,"display":"sich erübrigen","needsArticleHint":false,"distractors":["w197","w092","w207"]},{"id":"w102","index":102,"de":"ein Formular erstellen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"制作／填写表格","gloss":"制作／填写表格","usage":"","answers":["ein Formular erstellen"],"chunks":[],"core":false,"rawDe":"ein Formular erstellen","rawZh":"制作／填写表格","order":102,"sourceRank":0,"display":"ein Formular erstellen","needsArticleHint":true,"distractors":["w203","w219","w109"]},{"id":"w103","index":103,"de":"generieren","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"生成，产生","gloss":"生成，产生","usage":"","answers":["generieren"],"chunks":[],"core":true,"rawDe":"generieren","rawZh":"生成，产生","order":103,"sourceRank":0,"display":"generieren","needsArticleHint":false,"distractors":["w137","w157","w065"]},{"id":"w104","index":104,"de":"die Übersicht","grammar":"f.","noun":true,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"总览，概览","gloss":"总览，概览","usage":"","answers":["die Übersicht"],"chunks":[],"core":false,"rawDe":"Übersicht (f.)","rawZh":"总览，概览","order":104,"sourceRank":0,"display":"die Übersicht","needsArticleHint":true,"distractors":["w035","w229","w175"]},{"id":"w105","index":105,"de":"angehen","grammar":"","noun":false,"source":"课堂笔记","level":"L3","unit":"L3D","type":"short","typeLabel":"单词/短词组","zh":"着手处理，应对","gloss":"着手处理，应对","usage":"","answers":["angehen"],"chunks":[],"core":false,"rawDe":"angehen","rawZh":"着手处理，应对","order":105,"sourceRank":0,"display":"angehen","needsArticleHint":false,"distractors":["w035","w201","w037"]},{"id":"w106","index":106,"de":"losgelöst","grammar":"adj.","noun":false,"source":"课本词栏","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"脱离的，分离的","gloss":"脱离的，分离的","usage":"","answers":["losgelöst"],"chunks":[],"core":true,"rawDe":"losgelöst (adj.)","rawZh":"脱离的，分离的","order":106,"sourceRank":1,"display":"losgelöst (adj.)","needsArticleHint":false,"distractors":["w077","w183","w025"]},{"id":"w107","index":107,"de":"die Prämisse","grammar":"f.","noun":true,"source":"课本词栏","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"前提","gloss":"前提","usage":"","answers":["die Prämisse"],"chunks":[],"core":true,"rawDe":"Prämisse (f.)","rawZh":"前提","order":107,"sourceRank":1,"display":"die Prämisse","needsArticleHint":true,"distractors":["w061","w150","w097"]},{"id":"w108","index":108,"de":"die Synergie","grammar":"f.","noun":true,"source":"课本词栏","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"协同作用，协调","gloss":"协同作用，协调","usage":"","answers":["die Synergie"],"chunks":[],"core":true,"rawDe":"Synergie (f.)","rawZh":"协同作用，协调","order":108,"sourceRank":1,"display":"die Synergie","needsArticleHint":true,"distractors":["w015","w131","w035"]},{"id":"w109","index":109,"de":"der Belang","grammar":"m.","noun":true,"source":"课本词栏","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"重要性，紧要；关切的事","gloss":"重要性，紧要；关切的事","usage":"","answers":["der Belang"],"chunks":[],"core":true,"rawDe":"Belang (m.)","rawZh":"重要性，紧要；关切的事","order":109,"sourceRank":1,"display":"der Belang","needsArticleHint":true,"distractors":["w054","w065","w113"]},{"id":"w110","index":110,"de":"fatal","grammar":"adj.","noun":false,"source":"课本词栏","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"令人不快的，糟糕的，后果严重的","gloss":"令人不快的，糟糕的，后果严重的","usage":"","answers":["fatal"],"chunks":[],"core":true,"rawDe":"fatal (adj.)","rawZh":"令人不快的，糟糕的，后果严重的","order":110,"sourceRank":1,"display":"fatal (adj.)","needsArticleHint":false,"distractors":["w204","w131","w100"]},{"id":"w111","index":111,"de":"haptisch","grammar":"adj.","noun":false,"source":"课本词栏","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"触觉的","gloss":"触觉的","usage":"","answers":["haptisch"],"chunks":[],"core":true,"rawDe":"haptisch (adj.)","rawZh":"触觉的","order":111,"sourceRank":1,"display":"haptisch (adj.)","needsArticleHint":false,"distractors":["w220","w038","w044"]},{"id":"w112","index":112,"de":"dominierend","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"占主导地位的，支配性的","gloss":"占主导地位的，支配性的","usage":"","answers":["dominierend"],"chunks":[],"core":false,"rawDe":"dominierend","rawZh":"占主导地位的，支配性的","order":112,"sourceRank":0,"display":"dominierend","needsArticleHint":false,"distractors":["w030","w028","w175"]},{"id":"w113","index":113,"de":"in … integrieren","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"long","typeLabel":"长短语/句子","zh":"纳入、整合进……","gloss":"纳入、整合进……","usage":"","answers":[],"chunks":["in","…","integrieren"],"core":false,"rawDe":"in … integrieren","rawZh":"纳入、整合进……","order":113,"sourceRank":0,"display":"in … integrieren","needsArticleHint":false,"distractors":["w107","w020","w129"]},{"id":"w114","index":114,"de":"ein isoliert stattfindendes Ereignis","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"long","typeLabel":"长短语/句子","zh":"孤立发生的活动","gloss":"孤立发生的活动","usage":"","answers":[],"chunks":["ein","isoliert","stattfindendes","Ereignis"],"core":false,"rawDe":"ein isoliert stattfindendes Ereignis","rawZh":"孤立发生的活动","order":114,"sourceRank":0,"display":"ein isoliert stattfindendes Ereignis","needsArticleHint":true,"distractors":["w097","w175","w167"]},{"id":"w115","index":115,"de":"losgelöst von …","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"long","typeLabel":"长短语/句子","zh":"脱离……的，与……分离的","gloss":"脱离……的，与……分离的","usage":"","answers":[],"chunks":["losgelöst","von","…"],"core":false,"rawDe":"losgelöst von …","rawZh":"脱离……的，与……分离的","order":115,"sourceRank":0,"display":"losgelöst von …","needsArticleHint":false,"distractors":["w213","w026","w124"]},{"id":"w116","index":116,"de":"zwangsläufig","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"必然的，不可避免的","gloss":"必然的，不可避免的","usage":"","answers":["zwangsläufig"],"chunks":[],"core":false,"rawDe":"zwangsläufig","rawZh":"必然的，不可避免的","order":116,"sourceRank":0,"display":"zwangsläufig","needsArticleHint":false,"distractors":["w018","w056","w157"]},{"id":"w117","index":117,"de":"zu … führen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"long","typeLabel":"长短语/句子","zh":"导致……","gloss":"导致……","usage":"","answers":[],"chunks":["zu","…","führen"],"core":false,"rawDe":"zu … führen","rawZh":"导致……","order":117,"sourceRank":0,"display":"zu … führen","needsArticleHint":false,"distractors":["w077","w102","w010"]},{"id":"w118","index":118,"de":"die Synergie","grammar":"f.","noun":true,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"协同作用，协同效应","gloss":"协同作用，协同效应","usage":"","answers":["die Synergie"],"chunks":[],"core":false,"rawDe":"Synergie (f.)","rawZh":"协同作用，协同效应","order":118,"sourceRank":0,"display":"die Synergie","needsArticleHint":true,"distractors":["w231","w066","w068"]},{"id":"w119","index":119,"de":"als … betrachten","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"long","typeLabel":"长短语/句子","zh":"把……看作","gloss":"把……看作","usage":"","answers":[],"chunks":["als","…","betrachten"],"core":false,"rawDe":"als … betrachten","rawZh":"把……看作","order":119,"sourceRank":0,"display":"als … betrachten","needsArticleHint":false,"distractors":["w181","w065","w026"]},{"id":"w120","index":120,"de":"bei weitem","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"远远地，大大地","gloss":"远远地，大大地","usage":"","answers":["bei weitem"],"chunks":[],"core":false,"rawDe":"bei weitem","rawZh":"远远地，大大地","order":120,"sourceRank":0,"display":"bei weitem","needsArticleHint":false,"distractors":["w197","w180","w047"]},{"id":"w121","index":121,"de":"ausschöpfen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"充分利用，挖掘；耗尽","gloss":"充分利用，挖掘；耗尽","usage":"","answers":["ausschöpfen"],"chunks":[],"core":false,"rawDe":"ausschöpfen","rawZh":"充分利用，挖掘；耗尽","order":121,"sourceRank":0,"display":"ausschöpfen","needsArticleHint":false,"distractors":["w173","w020","w107"]},{"id":"w122","index":122,"de":"fatal","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"后果严重的，糟糕的","gloss":"后果严重的，糟糕的","usage":"","answers":["fatal"],"chunks":[],"core":false,"rawDe":"fatal","rawZh":"后果严重的，糟糕的","order":122,"sourceRank":0,"display":"fatal","needsArticleHint":false,"distractors":["w201","w194","w125"]},{"id":"w123","index":123,"de":"gigantisch","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"巨大的","gloss":"巨大的","usage":"","answers":["gigantisch"],"chunks":[],"core":false,"rawDe":"gigantisch","rawZh":"巨大的","order":123,"sourceRank":0,"display":"gigantisch","needsArticleHint":false,"distractors":["w021","w227","w034"]},{"id":"w124","index":124,"de":"der Aufwand","grammar":"m.","noun":true,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"耗费，投入，开销","gloss":"耗费，投入，开销","usage":"","answers":["der Aufwand"],"chunks":[],"core":false,"rawDe":"Aufwand (m.)","rawZh":"耗费，投入，开销","order":124,"sourceRank":0,"display":"der Aufwand","needsArticleHint":true,"distractors":["w227","w099","w067"]},{"id":"w125","index":125,"de":"rechtfertigen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"为……辩护，证明……合理","gloss":"为……辩护，证明……合理","usage":"","answers":["rechtfertigen"],"chunks":[],"core":false,"rawDe":"rechtfertigen","rawZh":"为……辩护，证明……合理","order":125,"sourceRank":0,"display":"rechtfertigen","needsArticleHint":false,"distractors":["w043","w153","w003"]},{"id":"w126","index":126,"de":"es versteht sich von selbst","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"long","typeLabel":"长短语/句子","zh":"不言而喻","gloss":"不言而喻","usage":"","answers":[],"chunks":["es","versteht","sich","von selbst"],"core":false,"rawDe":"es versteht sich von selbst","rawZh":"不言而喻","order":126,"sourceRank":0,"display":"es versteht sich von selbst","needsArticleHint":false,"distractors":["w012","w043","w005"]},{"id":"w127","index":127,"de":"die Prämisse","grammar":"f.","noun":true,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"前提","gloss":"前提","usage":"","answers":["die Prämisse"],"chunks":[],"core":false,"rawDe":"Prämisse (f.)","rawZh":"前提","order":127,"sourceRank":0,"display":"die Prämisse","needsArticleHint":true,"distractors":["w122","w138","w211"]},{"id":"w128","index":128,"de":"in den Hintergrund treten","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"long","typeLabel":"长短语/句子","zh":"退居次要地位，被置于背景中","gloss":"退居次要地位，被置于背景中","usage":"","answers":[],"chunks":["in","den Hintergrund","treten"],"core":false,"rawDe":"in den Hintergrund treten","rawZh":"退居次要地位，被置于背景中","order":128,"sourceRank":0,"display":"in den Hintergrund treten","needsArticleHint":false,"distractors":["w083","w118","w030"]},{"id":"w129","index":129,"de":"vernachlässigen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"忽视，疏忽","gloss":"忽视，疏忽","usage":"","answers":["vernachlässigen"],"chunks":[],"core":false,"rawDe":"vernachlässigen","rawZh":"忽视，疏忽","order":129,"sourceRank":0,"display":"vernachlässigen","needsArticleHint":false,"distractors":["w160","w112","w167"]},{"id":"w130","index":130,"de":"parallel","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"平行的；同时进行的","gloss":"平行的；同时进行的","usage":"","answers":["parallel"],"chunks":[],"core":false,"rawDe":"parallel","rawZh":"平行的；同时进行的","order":130,"sourceRank":0,"display":"parallel","needsArticleHint":false,"distractors":["w012","w082","w221"]},{"id":"w131","index":131,"de":"im Umkehrschluss","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"反过来说，反过来推论","gloss":"反过来说，反过来推论","usage":"","answers":["im Umkehrschluss"],"chunks":[],"core":false,"rawDe":"im Umkehrschluss","rawZh":"反过来说，反过来推论","order":131,"sourceRank":0,"display":"im Umkehrschluss","needsArticleHint":false,"distractors":["w013","w039","w075"]},{"id":"w132","index":132,"de":"das Allheilmittel","grammar":"n.","noun":true,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"万灵药","gloss":"万灵药","usage":"","answers":["das Allheilmittel"],"chunks":[],"core":false,"rawDe":"Allheilmittel (n.)","rawZh":"万灵药","order":132,"sourceRank":0,"display":"das Allheilmittel","needsArticleHint":true,"distractors":["w155","w103","w031"]},{"id":"w133","index":133,"de":"mit anderen Worten","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"换句话说","gloss":"换句话说","usage":"","answers":["mit anderen Worten"],"chunks":[],"core":false,"rawDe":"mit anderen Worten","rawZh":"换句话说","order":133,"sourceRank":0,"display":"mit anderen Worten","needsArticleHint":false,"distractors":["w033","w026","w201"]},{"id":"w134","index":134,"de":"auf den Prüfstand stellen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"long","typeLabel":"长短语/句子","zh":"把……拿去检验，接受重新审视","gloss":"把……拿去检验，接受重新审视","usage":"","answers":[],"chunks":["auf","den Prüfstand","stellen"],"core":false,"rawDe":"auf den Prüfstand stellen","rawZh":"把……拿去检验，接受重新审视","order":134,"sourceRank":0,"display":"auf den Prüfstand stellen","needsArticleHint":false,"distractors":["w067","w089","w002"]},{"id":"w135","index":135,"de":"als … erweisen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"long","typeLabel":"长短语/句子","zh":"证明为……","gloss":"证明为……","usage":"","answers":[],"chunks":["als","…","erweisen"],"core":false,"rawDe":"als … erweisen","rawZh":"证明为……","order":135,"sourceRank":0,"display":"als … erweisen","needsArticleHint":false,"distractors":["w044","w180","w185"]},{"id":"w136","index":136,"de":"sich als … herausstellen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"long","typeLabel":"长短语/句子","zh":"结果是……，表明是……","gloss":"结果是……，表明是……","usage":"","answers":[],"chunks":["sich","als","…","herausstellen"],"core":false,"rawDe":"sich als … herausstellen","rawZh":"结果是……，表明是……","order":136,"sourceRank":0,"display":"sich als … herausstellen","needsArticleHint":false,"distractors":["w150","w201","w004"]},{"id":"w137","index":137,"de":"vordringlich","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"首要的，紧迫的","gloss":"首要的，紧迫的","usage":"","answers":["vordringlich"],"chunks":[],"core":false,"rawDe":"vordringlich","rawZh":"首要的，紧迫的","order":137,"sourceRank":0,"display":"vordringlich","needsArticleHint":false,"distractors":["w091","w121","w117"]},{"id":"w138","index":138,"de":"den Absatz ankurbeln","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"拉动、刺激销售","gloss":"拉动、刺激销售","usage":"","answers":["den Absatz ankurbeln"],"chunks":[],"core":false,"rawDe":"den Absatz ankurbeln","rawZh":"拉动、刺激销售","order":138,"sourceRank":0,"display":"den Absatz ankurbeln","needsArticleHint":true,"distractors":["w141","w206","w146"]},{"id":"w139","index":139,"de":"erschließen","grammar":"+ D","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"开发，开拓（市场、客群等）","gloss":"开发，开拓（市场、客群等）","usage":"","answers":["erschließen"],"chunks":[],"core":false,"rawDe":"erschließen (+ D)","rawZh":"开发，开拓（市场、客群等）","order":139,"sourceRank":0,"display":"erschließen (+ D)","needsArticleHint":false,"distractors":["w233","w055","w005"]},{"id":"w140","index":140,"de":"adäquat","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"恰当的，相应的","gloss":"恰当的，相应的","usage":"","answers":["adäquat"],"chunks":[],"core":false,"rawDe":"adäquat","rawZh":"恰当的，相应的","order":140,"sourceRank":0,"display":"adäquat","needsArticleHint":false,"distractors":["w032","w141","w132"]},{"id":"w141","index":141,"de":"einen Fehler begehen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"犯错","gloss":"犯错","usage":"","answers":["einen Fehler begehen"],"chunks":[],"core":false,"rawDe":"einen Fehler begehen","rawZh":"犯错","order":141,"sourceRank":0,"display":"einen Fehler begehen","needsArticleHint":true,"distractors":["w062","w035","w018"]},{"id":"w142","index":142,"de":"die Belange","grammar":"Pl.","noun":true,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"利益、关切、诉求；事务","gloss":"利益、关切、诉求；事务","usage":"","answers":["die Belange"],"chunks":[],"core":false,"rawDe":"Belange (Pl.)","rawZh":"利益、关切、诉求；事务","order":142,"sourceRank":0,"display":"die Belange","needsArticleHint":true,"distractors":["w117","w200","w038"]},{"id":"w143","index":143,"de":"fundiert","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"扎实的，有根据的","gloss":"扎实的，有根据的","usage":"","answers":["fundiert"],"chunks":[],"core":false,"rawDe":"fundiert","rawZh":"扎实的，有根据的","order":143,"sourceRank":0,"display":"fundiert","needsArticleHint":false,"distractors":["w050","w092","w176"]},{"id":"w144","index":144,"de":"latent","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"潜在的，潜伏的","gloss":"潜在的，潜伏的","usage":"","answers":["latent"],"chunks":[],"core":false,"rawDe":"latent","rawZh":"潜在的，潜伏的","order":144,"sourceRank":0,"display":"latent","needsArticleHint":false,"distractors":["w165","w041","w021"]},{"id":"w145","index":145,"de":"unbestritten","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"无可争议的，毋庸置疑的","gloss":"无可争议的，毋庸置疑的","usage":"","answers":["unbestritten"],"chunks":[],"core":false,"rawDe":"unbestritten","rawZh":"无可争议的，毋庸置疑的","order":145,"sourceRank":0,"display":"unbestritten","needsArticleHint":false,"distractors":["w206","w117","w213"]},{"id":"w146","index":146,"de":"haptisch","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"short","typeLabel":"单词/短词组","zh":"触觉的","gloss":"触觉的","usage":"","answers":["haptisch"],"chunks":[],"core":false,"rawDe":"haptisch","rawZh":"触觉的","order":146,"sourceRank":0,"display":"haptisch","needsArticleHint":false,"distractors":["w034","w174","w084"]},{"id":"w147","index":147,"de":"auf … verzichten","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4A","type":"long","typeLabel":"长短语/句子","zh":"放弃……，不用……","gloss":"放弃……，不用……","usage":"","answers":[],"chunks":["auf","…","verzichten"],"core":false,"rawDe":"auf … verzichten","rawZh":"放弃……，不用……","order":147,"sourceRank":0,"display":"auf … verzichten","needsArticleHint":false,"distractors":["w010","w050","w180"]},{"id":"w148","index":148,"de":"hapern","grammar":"vi.","noun":false,"source":"课本词栏","level":"L4","unit":"L4B","type":"short","typeLabel":"单词/短词组","zh":"缺少，不顺利；es hapert mit ...","gloss":"缺少，不顺利","usage":"es hapert mit ...","answers":["hapern"],"chunks":[],"core":true,"rawDe":"hapern (vi.)","rawZh":"缺少，不顺利；es hapert mit ...","order":148,"sourceRank":1,"display":"hapern (vi.)","needsArticleHint":false,"distractors":["w207","w024","w075"]},{"id":"w149","index":149,"de":"die Präzisierung","grammar":"f.","noun":true,"source":"课堂笔记","level":"L4","unit":"L4B","type":"short","typeLabel":"单词/短词组","zh":"精确化，具体化，细化","gloss":"精确化，具体化，细化","usage":"","answers":["die Präzisierung"],"chunks":[],"core":true,"rawDe":"Präzisierung (f.)","rawZh":"精确化，具体化，细化","order":149,"sourceRank":0,"display":"die Präzisierung","needsArticleHint":true,"distractors":["w217","w038","w003"]},{"id":"w150","index":150,"de":"es hapert mit …","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4B","type":"long","typeLabel":"长短语/句子","zh":"在……方面不顺利，卡壳","gloss":"在……方面不顺利，卡壳","usage":"","answers":[],"chunks":["es","hapert","mit","…"],"core":true,"rawDe":"es hapert mit …","rawZh":"在……方面不顺利，卡壳","order":150,"sourceRank":0,"display":"es hapert mit …","needsArticleHint":false,"distractors":["w157","w219","w232"]},{"id":"w151","index":151,"de":"sich breit machen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4B","type":"short","typeLabel":"单词/短词组","zh":"蔓延开来，扩散","gloss":"蔓延开来，扩散","usage":"","answers":["sich breit machen"],"chunks":[],"core":false,"rawDe":"sich breit machen","rawZh":"蔓延开来，扩散","order":151,"sourceRank":0,"display":"sich breit machen","needsArticleHint":false,"distractors":["w107","w077","w182"]},{"id":"w152","index":152,"de":"vag / vage","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4B","type":"short","typeLabel":"单词/短词组","zh":"模糊的，空泛的","gloss":"模糊的，空泛的","usage":"","answers":["vag","vage"],"chunks":[],"core":true,"rawDe":"vag / vage","rawZh":"模糊的，空泛的","order":152,"sourceRank":0,"display":"vag / vage","needsArticleHint":false,"distractors":["w114","w191","w226"]},{"id":"w153","index":153,"de":"durchgängig","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4B","type":"short","typeLabel":"单词/短词组","zh":"贯穿始终的，连贯的","gloss":"贯穿始终的，连贯的","usage":"","answers":["durchgängig"],"chunks":[],"core":true,"rawDe":"durchgängig","rawZh":"贯穿始终的，连贯的","order":153,"sourceRank":0,"display":"durchgängig","needsArticleHint":false,"distractors":["w021","w048","w191"]},{"id":"w154","index":154,"de":"zur Folge haben","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4B","type":"short","typeLabel":"单词/短词组","zh":"导致，带来……的后果","gloss":"导致，带来……的后果","usage":"","answers":["zur Folge haben"],"chunks":[],"core":true,"rawDe":"zur Folge haben","rawZh":"导致，带来……的后果","order":154,"sourceRank":0,"display":"zur Folge haben","needsArticleHint":false,"distractors":["w085","w087","w159"]},{"id":"w155","index":155,"de":"sich bilden","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4B","type":"short","typeLabel":"单词/短词组","zh":"形成","gloss":"形成","usage":"","answers":["sich bilden"],"chunks":[],"core":false,"rawDe":"sich bilden","rawZh":"形成","order":155,"sourceRank":0,"display":"sich bilden","needsArticleHint":false,"distractors":["w100","w113","w128"]},{"id":"w156","index":156,"de":"aus … ableiten","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4B","type":"long","typeLabel":"长短语/句子","zh":"从……推导出","gloss":"从……推导出","usage":"","answers":[],"chunks":["aus","…","ableiten"],"core":true,"rawDe":"aus … ableiten","rawZh":"从……推导出","order":156,"sourceRank":0,"display":"aus … ableiten","needsArticleHint":false,"distractors":["w128","w133","w122"]},{"id":"w157","index":157,"de":"im Übrigen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4B","type":"short","typeLabel":"单词/短词组","zh":"此外，另外","gloss":"此外，另外","usage":"","answers":["im Übrigen"],"chunks":[],"core":false,"rawDe":"im Übrigen","rawZh":"此外，另外","order":157,"sourceRank":0,"display":"im Übrigen","needsArticleHint":false,"distractors":["w151","w221","w105"]},{"id":"w158","index":158,"de":"die Wirksamkeit","grammar":"f.","noun":true,"source":"课堂笔记","level":"L4","unit":"L4B","type":"short","typeLabel":"单词/短词组","zh":"有效性，作用，效力","gloss":"有效性，作用，效力","usage":"","answers":["die Wirksamkeit"],"chunks":[],"core":false,"rawDe":"Wirksamkeit (f.)","rawZh":"有效性，作用，效力","order":158,"sourceRank":0,"display":"die Wirksamkeit","needsArticleHint":true,"distractors":["w100","w034","w038"]},{"id":"w159","index":159,"de":"sich auf … beziehen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4B","type":"long","typeLabel":"长短语/句子","zh":"涉及，针对","gloss":"涉及，针对","usage":"","answers":[],"chunks":["sich","auf","…","beziehen"],"core":true,"rawDe":"sich auf … beziehen","rawZh":"涉及，针对","order":159,"sourceRank":0,"display":"sich auf … beziehen","needsArticleHint":false,"distractors":["w128","w063","w001"]},{"id":"w160","index":160,"de":"die Informationsbeschaffung","grammar":"f.","noun":true,"source":"课堂笔记","level":"L4","unit":"L4B","type":"short","typeLabel":"单词/短词组","zh":"信息获取，信息搜集","gloss":"信息获取，信息搜集","usage":"","answers":["die Informationsbeschaffung"],"chunks":[],"core":false,"rawDe":"Informationsbeschaffung (f.)","rawZh":"信息获取，信息搜集","order":160,"sourceRank":0,"display":"die Informationsbeschaffung","needsArticleHint":true,"distractors":["w085","w181","w170"]},{"id":"w161","index":161,"de":"einer Überprüfung standhalten","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4B","type":"short","typeLabel":"单词/短词组","zh":"经得起检查／检验","gloss":"经得起检查／检验","usage":"","answers":["einer Überprüfung standhalten"],"chunks":[],"core":true,"rawDe":"einer Überprüfung standhalten","rawZh":"经得起检查／检验","order":161,"sourceRank":0,"display":"einer Überprüfung standhalten","needsArticleHint":true,"distractors":["w047","w092","w190"]},{"id":"w162","index":162,"de":"die Ausrichtung","grammar":"f.","noun":true,"source":"课本词栏","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"方向，定位；战略取向","gloss":"方向，定位；战略取向","usage":"","answers":["die Ausrichtung"],"chunks":[],"core":true,"rawDe":"Ausrichtung (f.)","rawZh":"方向，定位；战略取向","order":162,"sourceRank":1,"display":"die Ausrichtung","needsArticleHint":true,"distractors":["w149","w068","w082"]},{"id":"w163","index":163,"de":"generieren","grammar":"vt.","noun":false,"source":"课本词栏","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"产生，生成","gloss":"产生，生成","usage":"","answers":["generieren"],"chunks":[],"core":true,"rawDe":"generieren (vt.)","rawZh":"产生，生成","order":163,"sourceRank":1,"display":"generieren (vt.)","needsArticleHint":false,"distractors":["w095","w187","w018"]},{"id":"w164","index":164,"de":"analog","grammar":"adj.","noun":false,"source":"课本词栏","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"类似的，相似的","gloss":"类似的，相似的","usage":"","answers":["analog"],"chunks":[],"core":true,"rawDe":"analog (adj.)","rawZh":"类似的，相似的","order":164,"sourceRank":1,"display":"analog (adj.)","needsArticleHint":false,"distractors":["w089","w037","w032"]},{"id":"w165","index":165,"de":"unbenommen","grammar":"adj.","noun":false,"source":"课本词栏","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"不受限制的，由……自行决定的","gloss":"不受限制的，由……自行决定的","usage":"","answers":["unbenommen"],"chunks":[],"core":true,"rawDe":"unbenommen (adj.)","rawZh":"不受限制的，由……自行决定的","order":165,"sourceRank":1,"display":"unbenommen (adj.)","needsArticleHint":false,"distractors":["w220","w230","w027"]},{"id":"w166","index":166,"de":"davon ausgehen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"假定，认为，以……为前提","gloss":"假定，认为，以……为前提","usage":"","answers":["davon ausgehen"],"chunks":[],"core":false,"rawDe":"davon ausgehen","rawZh":"假定，认为，以……为前提","order":166,"sourceRank":0,"display":"davon ausgehen","needsArticleHint":false,"distractors":["w039","w006","w205"]},{"id":"w167","index":167,"de":"der Kausalzusammenhang","grammar":"m.","noun":true,"source":"课堂笔记","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"因果关系","gloss":"因果关系","usage":"","answers":["der Kausalzusammenhang"],"chunks":[],"core":true,"rawDe":"Kausalzusammenhang (m.)","rawZh":"因果关系","order":167,"sourceRank":0,"display":"der Kausalzusammenhang","needsArticleHint":true,"distractors":["w144","w056","w018"]},{"id":"w168","index":168,"de":"strategische Ausrichtung","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"战略方向，战略定位","gloss":"战略方向，战略定位","usage":"","answers":["strategische Ausrichtung"],"chunks":[],"core":true,"rawDe":"strategische Ausrichtung","rawZh":"战略方向，战略定位","order":168,"sourceRank":0,"display":"strategische Ausrichtung","needsArticleHint":false,"distractors":["w152","w016","w043"]},{"id":"w169","index":169,"de":"analog zu","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"与……类似，类似于","gloss":"与……类似，类似于","usage":"","answers":["analog zu"],"chunks":[],"core":false,"rawDe":"analog zu","rawZh":"与……类似，类似于","order":169,"sourceRank":0,"display":"analog zu","needsArticleHint":false,"distractors":["w125","w142","w077"]},{"id":"w170","index":170,"de":"die Zeitachse","grammar":"f.","noun":true,"source":"课堂笔记","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"时间轴","gloss":"时间轴","usage":"","answers":["die Zeitachse"],"chunks":[],"core":true,"rawDe":"Zeitachse (f.)","rawZh":"时间轴","order":170,"sourceRank":0,"display":"die Zeitachse","needsArticleHint":true,"distractors":["w172","w069","w179"]},{"id":"w171","index":171,"de":"generieren","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"产生，生成，创造","gloss":"产生，生成，创造","usage":"","answers":["generieren"],"chunks":[],"core":true,"rawDe":"generieren","rawZh":"产生，生成，创造","order":171,"sourceRank":0,"display":"generieren","needsArticleHint":false,"distractors":["w192","w040","w149"]},{"id":"w172","index":172,"de":"etwaig","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"可能的，可能出现的","gloss":"可能的，可能出现的","usage":"","answers":["etwaig"],"chunks":[],"core":true,"rawDe":"etwaig","rawZh":"可能的，可能出现的","order":172,"sourceRank":0,"display":"etwaig","needsArticleHint":false,"distractors":["w023","w054","w160"]},{"id":"w173","index":173,"de":"demzufolge","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"因此，由此","gloss":"因此，由此","usage":"","answers":["demzufolge"],"chunks":[],"core":true,"rawDe":"demzufolge","rawZh":"因此，由此","order":173,"sourceRank":0,"display":"demzufolge","needsArticleHint":false,"distractors":["w093","w209","w058"]},{"id":"w174","index":174,"de":"inakzeptabel","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"不可接受的","gloss":"不可接受的","usage":"","answers":["inakzeptabel"],"chunks":[],"core":true,"rawDe":"inakzeptabel","rawZh":"不可接受的","order":174,"sourceRank":0,"display":"inakzeptabel","needsArticleHint":false,"distractors":["w089","w043","w088"]},{"id":"w175","index":175,"de":"aus … Sicht","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4C","type":"long","typeLabel":"长短语/句子","zh":"从……角度看","gloss":"从……角度看","usage":"","answers":[],"chunks":["aus","…","Sicht"],"core":true,"rawDe":"aus … Sicht","rawZh":"从……角度看","order":175,"sourceRank":0,"display":"aus … Sicht","needsArticleHint":false,"distractors":["w173","w049","w193"]},{"id":"w176","index":176,"de":"es sei denn","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"除非","gloss":"除非","usage":"","answers":["es sei denn"],"chunks":[],"core":true,"rawDe":"es sei denn","rawZh":"除非","order":176,"sourceRank":0,"display":"es sei denn","needsArticleHint":false,"distractors":["w208","w153","w049"]},{"id":"w177","index":177,"de":"vorkommen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4C","type":"short","typeLabel":"单词/短词组","zh":"发生，出现","gloss":"发生，出现","usage":"","answers":["vorkommen"],"chunks":[],"core":false,"rawDe":"vorkommen","rawZh":"发生，出现","order":177,"sourceRank":0,"display":"vorkommen","needsArticleHint":false,"distractors":["w127","w184","w139"]},{"id":"w178","index":178,"de":"Es bleibt jemandem unbenommen, etwas zu tun.","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4C","type":"long","typeLabel":"长短语/句子","zh":"某人完全可以自行做某事；由某人自行决定","gloss":"某人完全可以自行做某事；由某人自行决定","usage":"","answers":[],"chunks":["Es","bleibt","jemandem","unbenommen,","etwas","zu","tun."],"core":false,"rawDe":"Es bleibt jemandem unbenommen, etwas zu tun.","rawZh":"某人完全可以自行做某事；由某人自行决定","order":178,"sourceRank":0,"display":"Es bleibt jemandem unbenommen, etwas zu tun.","needsArticleHint":false,"distractors":["w192","w067","w094"]},{"id":"w179","index":179,"de":"etwas (A) mit etwas (D) versehen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4C","type":"long","typeLabel":"长短语/句子","zh":"给某物配备／附上某物","gloss":"给某物配备／附上某物","usage":"","answers":[],"chunks":["etwas (A)","mit etwas (D)","versehen"],"core":true,"rawDe":"etwas (A) mit etwas (D) versehen","rawZh":"给某物配备／附上某物","order":179,"sourceRank":0,"display":"etwas (A) mit etwas (D) versehen","needsArticleHint":false,"distractors":["w149","w174","w032"]},{"id":"w180","index":180,"de":"die Gattung","grammar":"f.","noun":true,"source":"课本词栏","level":"L4","unit":"L4D","type":"short","typeLabel":"单词/短词组","zh":"种类，类别","gloss":"种类，类别","usage":"","answers":["die Gattung"],"chunks":[],"core":true,"rawDe":"Gattung (f.)","rawZh":"种类，类别","order":180,"sourceRank":1,"display":"die Gattung","needsArticleHint":true,"distractors":["w064","w055","w169"]},{"id":"w181","index":181,"de":"halbherzig","grammar":"adj.","noun":false,"source":"课本词栏","level":"L4","unit":"L4D","type":"short","typeLabel":"单词/短词组","zh":"半心半意的，做事不认真的","gloss":"半心半意的，做事不认真的","usage":"","answers":["halbherzig"],"chunks":[],"core":true,"rawDe":"halbherzig (adj.)","rawZh":"半心半意的，做事不认真的","order":181,"sourceRank":1,"display":"halbherzig (adj.)","needsArticleHint":false,"distractors":["w080","w178","w094"]},{"id":"w182","index":182,"de":"wie bereits ausgeführt","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4D","type":"short","typeLabel":"单词/短词组","zh":"如前所述","gloss":"如前所述","usage":"","answers":["wie bereits ausgeführt"],"chunks":[],"core":false,"rawDe":"wie bereits ausgeführt","rawZh":"如前所述","order":182,"sourceRank":0,"display":"wie bereits ausgeführt","needsArticleHint":false,"distractors":["w067","w175","w231"]},{"id":"w183","index":183,"de":"abdecken","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4D","type":"short","typeLabel":"单词/短词组","zh":"覆盖，涵盖","gloss":"覆盖，涵盖","usage":"","answers":["abdecken"],"chunks":[],"core":false,"rawDe":"abdecken","rawZh":"覆盖，涵盖","order":183,"sourceRank":0,"display":"abdecken","needsArticleHint":false,"distractors":["w072","w226","w139"]},{"id":"w184","index":184,"de":"weiche / harte Ziele","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4D","type":"short","typeLabel":"单词/短词组","zh":"软目标／硬目标（定性目标／可量化目标）","gloss":"软目标／硬目标（定性目标／可量化目标）","usage":"","answers":["weiche / harte Ziele","weiche/harte Ziele"],"chunks":[],"core":false,"rawDe":"weiche / harte Ziele","rawZh":"软目标／硬目标（定性目标／可量化目标）","order":184,"sourceRank":0,"display":"weiche / harte Ziele","needsArticleHint":false,"distractors":["w061","w197","w176"]},{"id":"w185","index":185,"de":"beschaffen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4D","type":"short","typeLabel":"单词/短词组","zh":"获取，弄到","gloss":"获取，弄到","usage":"","answers":["beschaffen"],"chunks":[],"core":false,"rawDe":"beschaffen","rawZh":"获取，弄到","order":185,"sourceRank":0,"display":"beschaffen","needsArticleHint":false,"distractors":["w007","w105","w127"]},{"id":"w186","index":186,"de":"halbherzig","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4D","type":"short","typeLabel":"单词/短词组","zh":"半心半意的，不认真投入的","gloss":"半心半意的，不认真投入的","usage":"","answers":["halbherzig"],"chunks":[],"core":false,"rawDe":"halbherzig","rawZh":"半心半意的，不认真投入的","order":186,"sourceRank":0,"display":"halbherzig","needsArticleHint":false,"distractors":["w179","w005","w011"]},{"id":"w187","index":187,"de":"zweifelhaft","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4D","type":"short","typeLabel":"单词/短词组","zh":"可疑的，不可靠的","gloss":"可疑的，不可靠的","usage":"","answers":["zweifelhaft"],"chunks":[],"core":false,"rawDe":"zweifelhaft","rawZh":"可疑的，不可靠的","order":187,"sourceRank":0,"display":"zweifelhaft","needsArticleHint":false,"distractors":["w161","w180","w147"]},{"id":"w188","index":188,"de":"etwas bleibt jemandem überlassen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4D","type":"long","typeLabel":"长短语/句子","zh":"某事留给某人自行决定／处理","gloss":"某事留给某人自行决定／处理","usage":"","answers":[],"chunks":["etwas","bleibt","jemandem","überlassen"],"core":false,"rawDe":"etwas bleibt jemandem überlassen","rawZh":"某事留给某人自行决定／处理","order":188,"sourceRank":0,"display":"etwas bleibt jemandem überlassen","needsArticleHint":false,"distractors":["w193","w093","w032"]},{"id":"w189","index":189,"de":"Das war's.","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4D","type":"long","typeLabel":"长短语/句子","zh":"就这样；到此为止。","gloss":"就这样；到此为止。","usage":"","answers":[],"chunks":["Das","war's."],"core":false,"rawDe":"Das war's.","rawZh":"就这样；到此为止。","order":189,"sourceRank":0,"display":"Das war's.","needsArticleHint":false,"distractors":["w077","w149","w188"]},{"id":"w190","index":190,"de":"sich eine Chance entgehen lassen","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4D","type":"long","typeLabel":"长短语/句子","zh":"让机会溜走","gloss":"让机会溜走","usage":"","answers":[],"chunks":["sich","eine Chance","entgehen","lassen"],"core":false,"rawDe":"sich eine Chance entgehen lassen","rawZh":"让机会溜走","order":190,"sourceRank":0,"display":"sich eine Chance entgehen lassen","needsArticleHint":false,"distractors":["w102","w084","w060"]},{"id":"w191","index":191,"de":"sich im Klaren sein","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4D","type":"long","typeLabel":"长短语/句子","zh":"明白，清楚，有数","gloss":"明白，清楚，有数","usage":"","answers":[],"chunks":["sich","im Klaren","sein"],"core":false,"rawDe":"sich im Klaren sein","rawZh":"明白，清楚，有数","order":191,"sourceRank":0,"display":"sich im Klaren sein","needsArticleHint":false,"distractors":["w018","w106","w182"]},{"id":"w192","index":192,"de":"ermitteln","grammar":"","noun":false,"source":"课堂笔记","level":"L4","unit":"L4D","type":"short","typeLabel":"单词/短词组","zh":"调查，查明，测定","gloss":"调查，查明，测定","usage":"","answers":["ermitteln"],"chunks":[],"core":false,"rawDe":"ermitteln","rawZh":"调查，查明，测定","order":192,"sourceRank":0,"display":"ermitteln","needsArticleHint":false,"distractors":["w110","w160","w037"]},{"id":"w193","index":193,"de":"konventionell","grammar":"","noun":false,"source":"听说补充","level":"L3","unit":"L3 · p56 听力","type":"short","typeLabel":"单词/短词组","zh":"传统的","gloss":"传统的","usage":"","answers":["konventionell"],"chunks":[],"core":false,"rawDe":"konventionell","rawZh":"传统的","order":193,"sourceRank":2,"display":"konventionell","needsArticleHint":false,"distractors":["w016","w059","w006"]},{"id":"w194","index":194,"de":"die Zargen","grammar":"f.","noun":true,"source":"听说补充","level":"L3","unit":"L3 · p56 听力","type":"short","typeLabel":"单词/短词组","zh":"支持（课本原印；疑为排印异文，照录）","gloss":"支持","usage":"课本原印；疑为排印异文，照录","answers":["die Zargen"],"chunks":[],"core":false,"rawDe":"Zargen (f.)","rawZh":"支持（课本原印；疑为排印异文，照录）","order":194,"sourceRank":2,"display":"die Zargen","needsArticleHint":true,"distractors":["w203","w232","w045"]},{"id":"w195","index":195,"de":"Rechnung tragen","grammar":"","noun":false,"source":"听说补充","level":"L3","unit":"L3 · p56 听力","type":"short","typeLabel":"单词/短词组","zh":"估计到，考虑到","gloss":"估计到，考虑到","usage":"","answers":["Rechnung tragen"],"chunks":[],"core":false,"rawDe":"Rechnung tragen","rawZh":"估计到，考虑到","order":195,"sourceRank":2,"display":"Rechnung tragen","needsArticleHint":false,"distractors":["w039","w210","w232"]},{"id":"w196","index":196,"de":"die Auskunft","grammar":"f.","noun":true,"source":"听说补充","level":"L3","unit":"L3 · p59 口语","type":"short","typeLabel":"单词/短词组","zh":"答复，信息","gloss":"答复，信息","usage":"","answers":["die Auskunft"],"chunks":[],"core":false,"rawDe":"Auskunft (f.)","rawZh":"答复，信息","order":196,"sourceRank":2,"display":"die Auskunft","needsArticleHint":true,"distractors":["w156","w007","w227"]},{"id":"w197","index":197,"de":"die Bedienung","grammar":"f.","noun":true,"source":"听说补充","level":"L3","unit":"L3 · p59 口语","type":"short","typeLabel":"单词/短词组","zh":"服务，接待","gloss":"服务，接待","usage":"","answers":["die Bedienung"],"chunks":[],"core":false,"rawDe":"Bedienung (f.)","rawZh":"服务，接待","order":197,"sourceRank":2,"display":"die Bedienung","needsArticleHint":true,"distractors":["w171","w002","w203"]},{"id":"w198","index":198,"de":"präsentieren","grammar":"vt.","noun":false,"source":"听说补充","level":"L3","unit":"L3 · p59 口语","type":"short","typeLabel":"单词/短词组","zh":"演示，介绍，展示","gloss":"演示，介绍，展示","usage":"","answers":["präsentieren"],"chunks":[],"core":false,"rawDe":"präsentieren (vt.)","rawZh":"演示，介绍，展示","order":198,"sourceRank":2,"display":"präsentieren (vt.)","needsArticleHint":false,"distractors":["w126","w048","w009"]},{"id":"w199","index":199,"de":"zuverlässig","grammar":"adj.","noun":false,"source":"听说补充","level":"L3","unit":"L3 · p59 口语","type":"short","typeLabel":"单词/短词组","zh":"可靠的","gloss":"可靠的","usage":"","answers":["zuverlässig"],"chunks":[],"core":false,"rawDe":"zuverlässig (adj.)","rawZh":"可靠的","order":199,"sourceRank":2,"display":"zuverlässig (adj.)","needsArticleHint":false,"distractors":["w152","w106","w215"]},{"id":"w200","index":200,"de":"schrittweise","grammar":"adv.","noun":false,"source":"听说补充","level":"L3","unit":"L3 · p59 口语","type":"short","typeLabel":"单词/短词组","zh":"一步一步地，逐步","gloss":"一步一步地，逐步","usage":"","answers":["schrittweise"],"chunks":[],"core":false,"rawDe":"schrittweise (adv.)","rawZh":"一步一步地，逐步","order":200,"sourceRank":2,"display":"schrittweise (adv.)","needsArticleHint":false,"distractors":["w142","w146","w067"]},{"id":"w201","index":201,"de":"die Wartung","grammar":"f.","noun":true,"source":"听说补充","level":"L3","unit":"L3 · p59 口语","type":"short","typeLabel":"单词/短词组","zh":"保养，维护","gloss":"保养，维护","usage":"","answers":["die Wartung"],"chunks":[],"core":false,"rawDe":"Wartung (f.)","rawZh":"保养，维护","order":201,"sourceRank":2,"display":"die Wartung","needsArticleHint":true,"distractors":["w070","w081","w149"]},{"id":"w202","index":202,"de":"die Kabine","grammar":"f.","noun":true,"source":"听说补充","level":"L3","unit":"L3 · p59 口语","type":"short","typeLabel":"单词/短词组","zh":"小间，舱室","gloss":"小间，舱室","usage":"","answers":["die Kabine"],"chunks":[],"core":false,"rawDe":"Kabine (f.)","rawZh":"小间，舱室","order":202,"sourceRank":2,"display":"die Kabine","needsArticleHint":true,"distractors":["w222","w148","w208"]},{"id":"w203","index":203,"de":"vorführen","grammar":"vi.","noun":false,"source":"听说补充","level":"L3","unit":"L3 · p59 口语","type":"short","typeLabel":"单词/短词组","zh":"展示，演示","gloss":"展示，演示","usage":"","answers":["vorführen"],"chunks":[],"core":false,"rawDe":"vorführen (vi.)","rawZh":"展示，演示","order":203,"sourceRank":2,"display":"vorführen (vi.)","needsArticleHint":false,"distractors":["w225","w067","w210"]},{"id":"w204","index":204,"de":"dicht","grammar":"adj.","noun":false,"source":"听说补充","level":"L3","unit":"L3 · p59 口语","type":"short","typeLabel":"单词/短词组","zh":"浓密的，密的，紧的","gloss":"浓密的，密的，紧的","usage":"","answers":["dicht"],"chunks":[],"core":false,"rawDe":"dicht (adj.)","rawZh":"浓密的，密的，紧的","order":204,"sourceRank":2,"display":"dicht (adj.)","needsArticleHint":false,"distractors":["w229","w014","w040"]},{"id":"w205","index":205,"de":"besiegeln","grammar":"+ A","noun":false,"source":"听说补充","level":"L4","unit":"L4 · p71 听力","type":"short","typeLabel":"单词/短词组","zh":"加深，巩固；缔结","gloss":"加深，巩固；缔结","usage":"","answers":["besiegeln"],"chunks":[],"core":false,"rawDe":"besiegeln (+ A)","rawZh":"加深，巩固；缔结","order":205,"sourceRank":2,"display":"besiegeln (+ A)","needsArticleHint":false,"distractors":["w010","w141","w050"]},{"id":"w206","index":206,"de":"skizzieren","grammar":"+ A","noun":false,"source":"听说补充","level":"L4","unit":"L4 · p71 听力","type":"short","typeLabel":"单词/短词组","zh":"描绘，概述","gloss":"描绘，概述","usage":"","answers":["skizzieren"],"chunks":[],"core":false,"rawDe":"skizzieren (+ A)","rawZh":"描绘，概述","order":206,"sourceRank":2,"display":"skizzieren (+ A)","needsArticleHint":false,"distractors":["w220","w011","w160"]},{"id":"w207","index":207,"de":"demographisch","grammar":"adj.","noun":false,"source":"听说补充","level":"L4","unit":"L4 · p71 听力","type":"short","typeLabel":"单词/短词组","zh":"人口统计的","gloss":"人口统计的","usage":"","answers":["demographisch"],"chunks":[],"core":false,"rawDe":"demographisch (adj.)","rawZh":"人口统计的","order":207,"sourceRank":2,"display":"demographisch (adj.)","needsArticleHint":false,"distractors":["w055","w022","w107"]},{"id":"w208","index":208,"de":"standhalten","grammar":"+ D","noun":false,"source":"听说补充","level":"L4","unit":"L4 · p71 听力","type":"short","typeLabel":"单词/短词组","zh":"经受住，保持；承受","gloss":"经受住，保持；承受","usage":"","answers":["standhalten"],"chunks":[],"core":false,"rawDe":"standhalten (+ D)","rawZh":"经受住，保持；承受","order":208,"sourceRank":2,"display":"standhalten (+ D)","needsArticleHint":false,"distractors":["w061","w193","w038"]},{"id":"w209","index":209,"de":"die Metropolregion","grammar":"f.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p71 听力","type":"short","typeLabel":"单词/短词组","zh":"大都市区","gloss":"大都市区","usage":"","answers":["die Metropolregion"],"chunks":[],"core":false,"rawDe":"Metropolregion (f.)","rawZh":"大都市区","order":209,"sourceRank":2,"display":"die Metropolregion","needsArticleHint":true,"distractors":["w064","w072","w183"]},{"id":"w210","index":210,"de":"das Potenzial","grammar":"n.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p71 听力","type":"short","typeLabel":"单词/短词组","zh":"潜力，潜能","gloss":"潜力，潜能","usage":"","answers":["das Potenzial"],"chunks":[],"core":false,"rawDe":"Potenzial (n.)","rawZh":"潜力，潜能","order":210,"sourceRank":2,"display":"das Potenzial","needsArticleHint":true,"distractors":["w228","w023","w143"]},{"id":"w211","index":211,"de":"der Verdichtungsraum","grammar":"m.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p71 听力","type":"short","typeLabel":"单词/短词组","zh":"密集区域，高密度区","gloss":"密集区域，高密度区","usage":"","answers":["der Verdichtungsraum"],"chunks":[],"core":false,"rawDe":"Verdichtungsraum (m.)","rawZh":"密集区域，高密度区","order":211,"sourceRank":2,"display":"der Verdichtungsraum","needsArticleHint":true,"distractors":["w012","w082","w074"]},{"id":"w212","index":212,"de":"identifizieren","grammar":"+ A","noun":false,"source":"听说补充","level":"L4","unit":"L4 · p71 听力","type":"short","typeLabel":"单词/短词组","zh":"识别，确认，确定","gloss":"识别，确认，确定","usage":"","answers":["identifizieren"],"chunks":[],"core":false,"rawDe":"identifizieren (+ A)","rawZh":"识别，确认，确定","order":212,"sourceRank":2,"display":"identifizieren (+ A)","needsArticleHint":false,"distractors":["w131","w198","w059"]},{"id":"w213","index":213,"de":"die Weichenstellung","grammar":"f.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p71 听力","type":"short","typeLabel":"单词/短词组","zh":"定方向，铺设基础，关键决策","gloss":"定方向，铺设基础，关键决策","usage":"","answers":["die Weichenstellung"],"chunks":[],"core":false,"rawDe":"Weichenstellung (f.)","rawZh":"定方向，铺设基础，关键决策","order":213,"sourceRank":2,"display":"die Weichenstellung","needsArticleHint":true,"distractors":["w137","w121","w059"]},{"id":"w214","index":214,"de":"die Sonderauswertung","grammar":"f.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p71 听力","type":"short","typeLabel":"单词/短词组","zh":"专项分析，特殊评估","gloss":"专项分析，特殊评估","usage":"","answers":["die Sonderauswertung"],"chunks":[],"core":false,"rawDe":"Sonderauswertung (f.)","rawZh":"专项分析，特殊评估","order":214,"sourceRank":2,"display":"die Sonderauswertung","needsArticleHint":true,"distractors":["w207","w222","w068"]},{"id":"w215","index":215,"de":"beleuchten","grammar":"+ A","noun":false,"source":"听说补充","level":"L4","unit":"L4 · p71 听力","type":"short","typeLabel":"单词/短词组","zh":"照亮；阐明，审视","gloss":"照亮；阐明，审视","usage":"","answers":["beleuchten"],"chunks":[],"core":false,"rawDe":"beleuchten (+ A)","rawZh":"照亮；阐明，审视","order":215,"sourceRank":2,"display":"beleuchten (+ A)","needsArticleHint":false,"distractors":["w036","w044","w082"]},{"id":"w216","index":216,"de":"das Werbemittel","grammar":"n.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p72 听力","type":"short","typeLabel":"单词/短词组","zh":"广告手段，宣传媒介","gloss":"广告手段，宣传媒介","usage":"","answers":["das Werbemittel"],"chunks":[],"core":false,"rawDe":"Werbemittel (n.)","rawZh":"广告手段，宣传媒介","order":216,"sourceRank":2,"display":"das Werbemittel","needsArticleHint":true,"distractors":["w062","w008","w052"]},{"id":"w217","index":217,"de":"die Absetzbarkeit","grammar":"f.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p72 听力","type":"short","typeLabel":"单词/短词组","zh":"可销售性，可推销性","gloss":"可销售性，可推销性","usage":"","answers":["die Absetzbarkeit"],"chunks":[],"core":false,"rawDe":"Absetzbarkeit (f.)","rawZh":"可销售性，可推销性","order":217,"sourceRank":2,"display":"die Absetzbarkeit","needsArticleHint":true,"distractors":["w203","w060","w189"]},{"id":"w218","index":218,"de":"zuletzt","grammar":"adv.","noun":false,"source":"听说补充","level":"L4","unit":"L4 · p73 口语","type":"short","typeLabel":"单词/短词组","zh":"最后；上一次，前一次","gloss":"最后；上一次，前一次","usage":"","answers":["zuletzt"],"chunks":[],"core":false,"rawDe":"zuletzt (adv.)","rawZh":"最后；上一次，前一次","order":218,"sourceRank":2,"display":"zuletzt (adv.)","needsArticleHint":false,"distractors":["w181","w173","w176"]},{"id":"w219","index":219,"de":"die Geschäftsreise","grammar":"f.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p73 口语","type":"short","typeLabel":"单词/短词组","zh":"出差，商务旅行","gloss":"出差，商务旅行","usage":"","answers":["die Geschäftsreise"],"chunks":[],"core":false,"rawDe":"Geschäftsreise (f.)","rawZh":"出差，商务旅行","order":219,"sourceRank":2,"display":"die Geschäftsreise","needsArticleHint":true,"distractors":["w178","w031","w210"]},{"id":"w220","index":220,"de":"der Lieferant","grammar":"m.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p73 口语","type":"short","typeLabel":"单词/短词组","zh":"供货商，供应厂商","gloss":"供货商，供应厂商","usage":"","answers":["der Lieferant"],"chunks":[],"core":false,"rawDe":"Lieferant (m.)","rawZh":"供货商，供应厂商","order":220,"sourceRank":2,"display":"der Lieferant","needsArticleHint":true,"distractors":["w084","w092","w056"]},{"id":"w221","index":221,"de":"der Absatz","grammar":"m.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p73 口语","type":"short","typeLabel":"单词/短词组","zh":"销售，销路","gloss":"销售，销路","usage":"","answers":["der Absatz"],"chunks":[],"core":false,"rawDe":"Absatz (m.)","rawZh":"销售，销路","order":221,"sourceRank":2,"display":"der Absatz","needsArticleHint":true,"distractors":["w048","w188","w135"]},{"id":"w222","index":222,"de":"existieren","grammar":"vi.","noun":false,"source":"听说补充","level":"L4","unit":"L4 · p73 口语","type":"short","typeLabel":"单词/短词组","zh":"存在；生存","gloss":"存在；生存","usage":"","answers":["existieren"],"chunks":[],"core":false,"rawDe":"existieren (vi.)","rawZh":"存在；生存","order":222,"sourceRank":2,"display":"existieren (vi.)","needsArticleHint":false,"distractors":["w192","w183","w144"]},{"id":"w223","index":223,"de":"der Auftrag","grammar":"m.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p73 口语","type":"short","typeLabel":"单词/短词组","zh":"订货，订单；委托","gloss":"订货，订单；委托","usage":"","answers":["der Auftrag"],"chunks":[],"core":false,"rawDe":"Auftrag (m.)","rawZh":"订货，订单；委托","order":223,"sourceRank":2,"display":"der Auftrag","needsArticleHint":true,"distractors":["w052","w004","w138"]},{"id":"w224","index":224,"de":"der Treffpunkt","grammar":"m.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p73 口语","type":"short","typeLabel":"单词/短词组","zh":"会合点，集合地点；相聚处","gloss":"会合点，集合地点；相聚处","usage":"","answers":["der Treffpunkt"],"chunks":[],"core":false,"rawDe":"Treffpunkt (m.)","rawZh":"会合点，集合地点；相聚处","order":224,"sourceRank":2,"display":"der Treffpunkt","needsArticleHint":true,"distractors":["w182","w139","w108"]},{"id":"w225","index":225,"de":"der Aussteller","grammar":"m.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p75 口语","type":"short","typeLabel":"单词/短词组","zh":"参展商，展出者","gloss":"参展商，展出者","usage":"","answers":["der Aussteller"],"chunks":[],"core":false,"rawDe":"Aussteller (m.)","rawZh":"参展商，展出者","order":225,"sourceRank":2,"display":"der Aussteller","needsArticleHint":true,"distractors":["w218","w029","w022"]},{"id":"w226","index":226,"de":"die Alternative","grammar":"f.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p75 口语","type":"short","typeLabel":"单词/短词组","zh":"可选方案；（二者选一）选择；替代","gloss":"可选方案；（二者选一）选择；替代","usage":"","answers":["die Alternative"],"chunks":[],"core":false,"rawDe":"Alternative (f.)","rawZh":"可选方案；（二者选一）选择；替代","order":226,"sourceRank":2,"display":"die Alternative","needsArticleHint":true,"distractors":["w071","w181","w199"]},{"id":"w227","index":227,"de":"die Geschäftsverbindung","grammar":"f.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p75 口语","type":"short","typeLabel":"单词/短词组","zh":"商务联系，业务关系","gloss":"商务联系，业务关系","usage":"","answers":["die Geschäftsverbindung"],"chunks":[],"core":false,"rawDe":"Geschäftsverbindung (f.)","rawZh":"商务联系，业务关系","order":227,"sourceRank":2,"display":"die Geschäftsverbindung","needsArticleHint":true,"distractors":["w115","w041","w036"]},{"id":"w228","index":228,"de":"die Neuheit","grammar":"f.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p75 口语","type":"short","typeLabel":"单词/短词组","zh":"新事物，新品","gloss":"新事物，新品","usage":"","answers":["die Neuheit"],"chunks":[],"core":false,"rawDe":"Neuheit (f.)","rawZh":"新事物，新品","order":228,"sourceRank":2,"display":"die Neuheit","needsArticleHint":true,"distractors":["w152","w162","w014"]},{"id":"w229","index":229,"de":"die Orientierung","grammar":"f.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p75 口语","type":"short","typeLabel":"单词/短词组","zh":"定位，方向，取向","gloss":"定位，方向，取向","usage":"","answers":["die Orientierung"],"chunks":[],"core":false,"rawDe":"Orientierung (f.)","rawZh":"定位，方向，取向","order":229,"sourceRank":2,"display":"die Orientierung","needsArticleHint":true,"distractors":["w143","w196","w019"]},{"id":"w230","index":230,"de":"die Innovation","grammar":"f.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p75 口语","type":"short","typeLabel":"单词/短词组","zh":"创新，革新","gloss":"创新，革新","usage":"","answers":["die Innovation"],"chunks":[],"core":false,"rawDe":"Innovation (f.)","rawZh":"创新，革新","order":230,"sourceRank":2,"display":"die Innovation","needsArticleHint":true,"distractors":["w070","w033","w058"]},{"id":"w231","index":231,"de":"die Akzeptanz","grammar":"f.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p75 口语","type":"short","typeLabel":"单词/短词组","zh":"接受，认可","gloss":"接受，认可","usage":"","answers":["die Akzeptanz"],"chunks":[],"core":false,"rawDe":"Akzeptanz (f.)","rawZh":"接受，认可","order":231,"sourceRank":2,"display":"die Akzeptanz","needsArticleHint":true,"distractors":["w056","w221","w095"]},{"id":"w232","index":232,"de":"akquirieren","grammar":"vt./vi.","noun":false,"source":"听说补充","level":"L4","unit":"L4 · p75 口语","type":"short","typeLabel":"单词/短词组","zh":"招揽，获取（客户／订单）","gloss":"招揽，获取（客户／订单）","usage":"","answers":["akquirieren"],"chunks":[],"core":false,"rawDe":"akquirieren (vt./vi.)","rawZh":"招揽，获取（客户／订单）","order":232,"sourceRank":2,"display":"akquirieren (vt./vi.)","needsArticleHint":false,"distractors":["w208","w205","w217"]},{"id":"w233","index":233,"de":"das Sortiment","grammar":"n.","noun":true,"source":"听说补充","level":"L4","unit":"L4 · p75 口语","type":"short","typeLabel":"单词/短词组","zh":"品种，产品系列","gloss":"品种，产品系列","usage":"","answers":["das Sortiment"],"chunks":[],"core":false,"rawDe":"Sortiment (n.)","rawZh":"品种，产品系列","order":233,"sourceRank":2,"display":"das Sortiment","needsArticleHint":true,"distractors":["w159","w066","w189"]}]};
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var DATA = window.__GAME_DATA__;
+  var WORDS = DATA.words;
+  var META = DATA.meta;
+  var MAX = WORDS.length;
+  var BY_ID = Object.create(null);
+  WORDS.forEach(function (w) { BY_ID[w.id] = w; });
+
+  var STORAGE_KEY = "messe-deutsch-l3-l4-v1";
+  var LETTER_RE = /\p{L}/u;
+  var FILTERS = [
+    { key: "all", label: "全部（全量推）", short: "全部", sub: "课堂笔记优先推送" },
+    { key: "note", label: "仅课堂笔记", short: "课堂笔记", sub: "优先攻克课堂笔记" },
+    { key: "l3", label: "仅 L3", short: "L3", sub: "L3 全部词条" },
+    { key: "l4", label: "仅 L4", short: "L4", sub: "L4 全部词条" },
+    { key: "core", label: "高频核心词（简答题/课本词栏）", short: "高频核心", sub: "简答题 / 课本词栏" },
+    { key: "wrong", label: "错题本", short: "错题本", sub: "答错自动收录" }
+  ];
+  var FILTER_KEYS = FILTERS.map(function (f) { return f.key; });
+  var SOURCE_CLASS = { "课堂笔记": "note", "课本词栏": "textbook", "听说补充": "extra" };
+
+  var appEl = document.getElementById("app");
+  var modalRoot = document.getElementById("modal-root");
+  var toastEl = document.getElementById("toast");
+  var storageOk = testStorage();
+  var state = loadState();
+  var ui = { modal: null, pendingStart: null, focusInput: false, toastTimer: null };
+
+  /* ───────────── small utilities ───────────── */
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function isWordId(id) {
+    return typeof id === "string" && Object.prototype.hasOwnProperty.call(BY_ID, id);
+  }
+
+  function filterDef(key) {
+    for (var i = 0; i < FILTERS.length; i++) if (FILTERS[i].key === key) return FILTERS[i];
+    return FILTERS[0];
+  }
+
+  function peekCard(id) {
+    return state.cards[id] || null;
+  }
+
+  function ensureCard(id) {
+    if (!state.cards[id]) {
+      state.cards[id] = { mastered: false, wrong: false, seen: false, correct: 0, wrongCount: 0, lastResult: null };
+    }
+    return state.cards[id];
+  }
+
+  function testStorage() {
+    try {
+      var probe = STORAGE_KEY + "::probe";
+      window.localStorage.setItem(probe, "1");
+      window.localStorage.removeItem(probe);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function defaultState() {
+    return { v: 1, view: "home", filter: "all", cards: {}, session: null, completion: null };
+  }
+
+  function save() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      storageOk = true;
+      return true;
+    } catch (e) {
+      storageOk = false;
+      return false;
+    }
+  }
+
+  /* ───────────── loading / validating persisted state ───────────── */
+
+  function cleanAttempt(a, w, mode) {
+    if (!a || typeof a !== "object") return null;
+    if (mode === "A") {
+      if (!Array.isArray(a.options) || a.options.length !== 4) return null;
+      var seen = {};
+      for (var i = 0; i < 4; i++) {
+        if (!isWordId(a.options[i]) || seen[a.options[i]]) return null;
+        seen[a.options[i]] = true;
+      }
+      if (!seen[w.id]) return null;
+      if (typeof a.submitted !== "boolean") return null;
+      if (a.submitted) {
+        if (!Number.isInteger(a.selected) || a.selected < 0 || a.selected > 3) return null;
+        var expectedOk = a.options[a.selected] === w.id;
+        if (a.ok !== expectedOk) return null;
+        return { kind: "choice", options: a.options.slice(), selected: a.selected, submitted: true, ok: expectedOk };
+      }
+      if (a.selected !== null && a.selected !== undefined) return null;
+      return { kind: "choice", options: a.options.slice(), selected: null, submitted: false, ok: null };
+    }
+    if (w.type === "short") {
+      if (a.kind !== "short" || typeof a.text !== "string" || typeof a.hintUsed !== "boolean" || typeof a.submitted !== "boolean") return null;
+      if (a.submitted) {
+        if (typeof a.ok !== "boolean") return null;
+        var norm = normalizeSpelling(a.text);
+        var expected = w.answers.some(function (ans) { return normalizeSpelling(ans) === norm; });
+        if (expected !== a.ok) return null;
+        return { kind: "short", text: a.text, hintUsed: a.hintUsed, submitted: true, ok: a.ok, userNorm: norm };
+      }
+      return { kind: "short", text: a.text, hintUsed: a.hintUsed, submitted: false, ok: null };
+    }
+    var n = w.chunks.length;
+    if (a.kind !== "long" || !Array.isArray(a.shuffle) || a.shuffle.length !== n || !Array.isArray(a.chosen) || typeof a.submitted !== "boolean") return null;
+    var flags = new Array(n).fill(false);
+    for (var s = 0; s < n; s++) {
+      var v = a.shuffle[s];
+      if (!Number.isInteger(v) || v < 0 || v >= n || flags[v]) return null;
+      flags[v] = true;
+    }
+    var used = new Array(n).fill(false);
+    for (var c = 0; c < a.chosen.length; c++) {
+      var slot = a.chosen[c];
+      if (!Number.isInteger(slot) || slot < 0 || slot >= n || used[slot]) return null;
+      used[slot] = true;
+    }
+    if (a.submitted) {
+      if (typeof a.ok !== "boolean") return null;
+      var actual = a.chosen.map(function (slotIndex) { return w.chunks[a.shuffle[slotIndex]]; });
+      var isOk = actual.length === n && actual.every(function (token, index) { return token === w.chunks[index]; });
+      if (isOk !== a.ok) return null;
+      return { kind: "long", shuffle: a.shuffle.slice(), chosen: a.chosen.slice(), submitted: true, ok: isOk };
+    }
+    return { kind: "long", shuffle: a.shuffle.slice(), chosen: a.chosen.slice(), submitted: false, ok: null };
+  }
+
+  function restoreSession(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    if (raw.mode !== "A" && raw.mode !== "B") return null;
+    if (FILTER_KEYS.indexOf(raw.filter) === -1) return null;
+    if (!Array.isArray(raw.queue) || raw.queue.length === 0) return null;
+    for (var i = 0; i < raw.queue.length; i++) if (!isWordId(raw.queue[i])) return null;
+    if (!Number.isInteger(raw.pos) || raw.pos < 0 || raw.pos >= raw.queue.length) return null;
+    if (raw.phase !== "question" && raw.phase !== "feedback") return null;
+    var w = BY_ID[raw.queue[raw.pos]];
+    var attempt = cleanAttempt(raw.attempt, w, raw.mode);
+    if (!attempt) return null;
+    if ((raw.phase === "feedback") !== attempt.submitted) return null;
+    var st = raw.stats || {};
+    return {
+      mode: raw.mode,
+      filter: raw.filter,
+      queue: raw.queue.slice(),
+      pos: raw.pos,
+      phase: raw.phase,
+      stats: {
+        answered: Math.max(0, Number(st.answered) || 0),
+        correct: Math.max(0, Number(st.correct) || 0),
+        wrong: Math.max(0, Number(st.wrong) || 0),
+        masteredAdded: Math.max(0, Number(st.masteredAdded) || 0),
+        combo: Number.isFinite(Number(st.combo)) ? Math.max(0, Math.floor(Number(st.combo))) : 0
+      },
+      startedAt: Number(raw.startedAt) || Date.now(),
+      attempt: attempt
+    };
+  }
+
+  function restoreCompletion(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    if (raw.mode !== "A" && raw.mode !== "B") return null;
+    if (FILTER_KEYS.indexOf(raw.filter) === -1) return null;
+    var stats = ["answered", "correct", "wrong", "masteredAdded", "total"];
+    for (var i = 0; i < stats.length; i++) {
+      if (!Number.isFinite(Number(raw[stats[i]])) || Number(raw[stats[i]]) < 0) return null;
+    }
+    return {
+      mode: raw.mode, filter: raw.filter,
+      answered: Number(raw.answered), correct: Number(raw.correct), wrong: Number(raw.wrong),
+      masteredAdded: Number(raw.masteredAdded), total: Number(raw.total)
+    };
+  }
+
+  function loadState() {
+    var fresh = defaultState();
+    var parsed = null;
+    var raw = null;
+    try {
+      raw = window.localStorage.getItem(STORAGE_KEY);
+    } catch (e) {
+      storageOk = false;
+      return fresh;
+    }
+    if (!raw) return fresh;
+    try {
+      parsed = JSON.parse(raw);
+    } catch (e) {
+      return fresh;
+    }
+    if (!parsed || parsed.v !== 1) return fresh;
+    var s = fresh;
+    if (FILTER_KEYS.indexOf(parsed.filter) !== -1) s.filter = parsed.filter;
+
+    if (parsed.cards && typeof parsed.cards === "object") {
+      Object.keys(parsed.cards).forEach(function (id) {
+        if (!isWordId(id)) return;
+        var c = parsed.cards[id] || {};
+        var wrong = !!c.wrong;
+        var mastered = !!c.mastered && !wrong;
+        s.cards[id] = {
+          mastered: mastered, wrong: wrong,
+          seen: !!c.seen || mastered || wrong,
+          correct: Math.max(0, Number(c.correct) || 0),
+          wrongCount: Math.max(0, Number(c.wrongCount) || 0),
+          lastResult: c.lastResult === "correct" || c.lastResult === "wrong" ? c.lastResult : null
+        };
+      });
+    }
+
+    var session = restoreSession(parsed.session);
+    if (session) s.session = session;
+    var completion = restoreCompletion(parsed.completion);
+    if (completion) s.completion = completion;
+    if (parsed.view === "session" && s.session) s.view = "session";
+    else if (parsed.view === "complete" && s.completion) s.view = "complete";
+    return s;
+  }
+
+  /* ───────────── spelling helpers ───────────── */
+
+  function normalizeSpelling(value) {
+    return String(value).normalize("NFC").replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'").trim().replace(/\s+/g, " ");
+  }
+
+  function foldGerman(value) {
+    return value.replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+  }
+
+  // Character-level edit alignment. ops: eq / sub / extra (only typed) / missing (only expected)
+  function alignChars(input, expected) {
+    var a = Array.from(input);
+    var b = Array.from(expected);
+    var n = a.length, m = b.length;
+    var dp = [];
+    for (var i = 0; i <= n; i++) {
+      dp.push(new Array(m + 1).fill(0));
+      dp[i][0] = i;
+    }
+    for (var j = 0; j <= m; j++) dp[0][j] = j;
+    for (i = 1; i <= n; i++) {
+      for (j = 1; j <= m; j++) {
+        dp[i][j] = Math.min(
+          dp[i - 1][j] + 1,
+          dp[i][j - 1] + 1,
+          dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+        );
+      }
+    }
+    var ops = [];
+    i = n; j = m;
+    while (i > 0 || j > 0) {
+      if (i > 0 && j > 0 && a[i - 1] === b[j - 1]) {
+        ops.push({ t: "eq", a: a[i - 1], b: b[j - 1] });
+        i--; j--;
+      } else if (i > 0 && j > 0 && dp[i - 1][j - 1] + 1 === dp[i][j]) {
+        ops.push({ t: "sub", a: a[i - 1], b: b[j - 1] });
+        i--; j--;
+      } else if (i > 0 && dp[i - 1][j] + 1 === dp[i][j]) {
+        ops.push({ t: "extra", a: a[i - 1] });
+        i--;
+      } else if (j > 0) {
+        ops.push({ t: "missing", b: b[j - 1] });
+        j--;
+      } else {
+        // Defensive fallback; valid DP inputs never reach here.
+        break;
+      }
+    }
+    ops.reverse();
+    return ops;
+  }
+
+  function chHtml(ch, bad, side) {
+    var cls = "ch" + (ch === " " ? " space" : "") + (bad ? " bad" : "");
+    var title = bad ? (side === "user" ? "这一处拼写有误" : "正确写法") : "";
+    return '<span class="' + cls + '"' + (title ? ' title="' + title + '"' : "") + ">" +
+      (ch === " " ? "&nbsp;" : esc(ch)) + "</span>";
+  }
+
+  function diffMarkup(userNorm, expected) {
+    var ops = alignChars(userNorm, expected);
+    var userHtml = "", expectedHtml = "";
+    ops.forEach(function (op) {
+      if (op.t === "eq") {
+        userHtml += chHtml(op.a, false, "user");
+        expectedHtml += chHtml(op.b, false, "expected");
+      } else if (op.t === "sub") {
+        userHtml += chHtml(op.a, true, "user");
+        expectedHtml += chHtml(op.b, true, "expected");
+      } else if (op.t === "extra") {
+        userHtml += chHtml(op.a, true, "user");
+      } else if (op.t === "missing") {
+        expectedHtml += chHtml(op.b, true, "expected");
+      }
+    });
+    return { userHtml: userHtml, expectedHtml: expectedHtml };
+  }
+
+  function diffReason(userNorm, expected) {
+    var lu = userNorm.toLocaleLowerCase("de-DE");
+    var le = expected.toLocaleLowerCase("de-DE");
+    if (lu === le) {
+      return {
+        title: "大小写不符。",
+        detail: "德语名词首字母必须大写；请对照下面标红的位置。"
+      };
+    }
+    if (foldGerman(lu) === foldGerman(le)) {
+      return {
+        title: "变音字母写错了。",
+        detail: "ä / ö / ü / ß 必须写对，不能和 a / o / u / ss 混用。"
+      };
+    }
+    return {
+      title: "拼写还不对，红色处需要订正。",
+      detail: "红色标出了拼错、漏写、多写或大小写不符的位置，对照正确拼写再看一遍。"
+    };
+  }
+
+  function hintMarkup(answer) {
+    var tokens = answer.split(" ");
+    var pieces = tokens.map(function (token) {
+      var chars = Array.from(token);
+      var letterPositions = [];
+      chars.forEach(function (ch, idx) { if (LETTER_RE.test(ch)) letterPositions.push(idx); });
+      if (!letterPositions.length) return "";
+      var firstPos = letterPositions[0];
+      var lastPos = letterPositions[letterPositions.length - 1];
+      var leading = chars.slice(0, firstPos).join("");
+      var trailing = chars.slice(lastPos + 1).join("");
+      var count = letterPositions.length;
+      var underscores = count > 1 ? " " + new Array(count).join("_ ") : "";
+      return '<span class="hint-word"><span class="hw-pattern">' + esc(leading) + "<b>" + esc(chars[firstPos]) +
+        "</b>" + underscores + esc(trailing) + '</span><span class="hw-count">' + count + " 字母</span></span>";
+    });
+    // Slash separators between alternatives in the source word list.
+    var parts = [];
+    tokens.forEach(function (token, idx) {
+      if (pieces[idx]) parts.push(pieces[idx]);
+      else parts.push('<span class="hint-sep">' + esc(token) + "</span>");
+    });
+    return '<div class="hint-box" role="note" aria-label="首字母和词长线索">' +
+      '<div class="hint-title">首字母 + 词长线索</div><div class="hint-words">' + parts.join("") + "</div></div>";
+  }
+
+  /* ───────────── filters and counters ───────────── */
+
+  function matchesFilter(w, key) {
+    if (key === "all") return true;
+    if (key === "note") return w.source === "课堂笔记";
+    if (key === "l3") return w.level === "L3";
+    if (key === "l4") return w.level === "L4";
+    if (key === "core") return !!w.core;
+    if (key === "wrong") return !!(peekCard(w.id) && peekCard(w.id).wrong);
+    return true;
+  }
+
+  function queueFor(key) {
+    return WORDS.filter(function (w) { return matchesFilter(w, key); })
+      .sort(function (a, b) { return a.sourceRank - b.sourceRank || a.order - b.order; })
+      .map(function (w) { return w.id; });
+  }
+
+  function computeCounts() {
+    var mastered = 0, wrong = 0, seen = 0;
+    WORDS.forEach(function (w) {
+      var c = peekCard(w.id);
+      if (!c) return;
+      if (c.mastered) mastered++;
+      if (c.wrong) wrong++;
+      if (c.seen) seen++;
+    });
+    var byFilter = { all: MAX, note: 0, l3: 0, l4: 0, core: 0, wrong: wrong };
+    WORDS.forEach(function (w) {
+      if (w.source === "课堂笔记") byFilter.note++;
+      if (w.level === "L3") byFilter.l3++;
+      if (w.level === "L4") byFilter.l4++;
+      if (w.core) byFilter.core++;
+    });
+    return { mastered: mastered, wrong: wrong, seen: seen, byFilter: byFilter };
+  }
+
+  function filterNote(key) {
+    if (key === "all") return "<b>全量推：</b>课堂笔记 → 课本词栏 → 听说补充；已掌握的词也会继续出现。";
+    if (key === "note") return "<b>课堂笔记优先：</b>只推 165 条课堂笔记，仍按课文顺序出现。";
+    if (key === "l3") return "<b>L3：</b>117 条，同样先推课堂笔记，再推课本词栏和听说补充。";
+    if (key === "l4") return "<b>L4：</b>116 条，同样先推课堂笔记，再推课本词栏和听说补充。";
+    if (key === "core") return "<b>高频核心：</b>课本词栏 + 简答题关键词，共 47 条；先推课堂笔记。";
+    return "<b>错题本：</b>答错自动收录；答对后也记得把它移出，错题本才会越来越薄。";
+  }
+
+  /* ───────────── attempt creation / session flow ───────────── */
+
+  function shuffledCopy(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function shuffledIndices(n, seed) {
+    var a = [];
+    for (var i = 0; i < n; i++) a.push(i);
+    var x = (seed >>> 0) || 1;
+    for (i = n - 1; i > 0; i--) {
+      x = (Math.imul(x, 1664525) + 1013904223) >>> 0;
+      var j = x % (i + 1);
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    if (n > 1) {
+      var identity = true;
+      for (i = 0; i < n; i++) if (a[i] !== i) { identity = false; break; }
+      if (identity) a.push(a.shift());
+    }
+    return a;
+  }
+
+  function makeAttempt(w, mode) {
+    if (mode === "A") {
+      var options = shuffledCopy([w.id].concat(w.distractors));
+      return { kind: "choice", options: options, selected: null, submitted: false, ok: null };
+    }
+    if (w.type === "short") {
+      return { kind: "short", text: "", hintUsed: false, submitted: false, ok: null };
+    }
+    var seed = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
+    return { kind: "long", shuffle: shuffledIndices(w.chunks.length, seed), chosen: [], submitted: false, ok: null };
+  }
+
+  function beginAttempt() {
+    var s = state.session;
+    var w = BY_ID[s.queue[s.pos]];
+    s.attempt = makeAttempt(w, s.mode);
+    s.phase = "question";
+  }
+
+  function focusNextIfShort() {
+    var s = state.session;
+    if (s && s.mode === "B" && s.phase === "question") {
+      var w = BY_ID[s.queue[s.pos]];
+      if (w && w.type === "short") ui.focusInput = true;
+    }
+  }
+
+  function startSession(mode, filterKey) {
+    var ids = queueFor(filterKey);
+    if (!ids.length) {
+      toast("这个范围还没有词条。先在别的范围练几轮，错题会自动收进来。");
+      return;
+    }
+    state.session = {
+      mode: mode, filter: filterKey, queue: ids, pos: 0, phase: "question",
+      stats: { answered: 0, correct: 0, wrong: 0, masteredAdded: 0, combo: 0 },
+      startedAt: Date.now(), attempt: null
+    };
+    state.view = "session";
+    state.completion = null;
+    beginAttempt();
+    focusNextIfShort();
+    ui.modal = null;
+    ui.pendingStart = null;
+    save();
+    render({ toTop: true });
+  }
+
+  function requestStart(mode, filterOverride) {
+    var filterKey = filterOverride || state.filter;
+    var ids = queueFor(filterKey);
+    if (!ids.length) {
+      toast(filterKey === "wrong" ? "错题本还是空的：答错的词会自动收进来。" : "这个范围还没有词条。");
+      return;
+    }
+    if (state.session) {
+      var old = state.session;
+      ui.pendingStart = { mode: mode, filter: filterKey };
+      ui.modal = {
+        type: "confirm",
+        title: "要开始新一轮吗？",
+        message: "还有一轮没背完（" + (old.mode === "A" ? "德 → 汉" : "汉 → 德") + "，第 " + (old.pos + 1) + " / " + old.queue.length + " 题）。已掌握、错题和答题统计都会保留，但这一轮的位置会被新一轮替换。",
+        confirmText: "开始新一轮", cancelText: "先不开始", action: "confirm-start"
+      };
+      renderModal();
+      return;
+    }
+    startSession(mode, filterKey);
+  }
+
+  function settle(ok) {
+    var s = state.session;
+    if (!s || s.phase !== "question" || !s.attempt || s.attempt.submitted) return;
+    var w = BY_ID[s.queue[s.pos]];
+    var c = ensureCard(w.id);
+    s.attempt.submitted = true;
+    s.attempt.ok = ok;
+    s.phase = "feedback";
+    c.seen = true;
+    c.lastResult = ok ? "correct" : "wrong";
+    s.stats.answered++;
+    if (ok) {
+      c.correct++;
+      s.stats.correct++;
+      s.stats.combo = (Number(s.stats.combo) || 0) + 1;
+    } else {
+      c.wrongCount++;
+      c.wrong = true;
+      c.mastered = false;
+      s.stats.wrong++;
+      s.stats.combo = 0;
+    }
+    save();
+    render();
+    bringFeedbackIntoView();
+  }
+
+  function bringFeedbackIntoView() {
+    var fb = document.querySelector(".feedback");
+    if (!fb) return;
+    var rect = fb.getBoundingClientRect();
+    if (rect.bottom > window.innerHeight - 14) {
+      try { fb.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { fb.scrollIntoView(); }
+      window.scrollBy(0, -12);
+    }
+  }
+
+  function completeRound(s) {
+    state.completion = {
+      mode: s.mode, filter: s.filter, total: s.queue.length,
+      answered: s.stats.answered, correct: s.stats.correct,
+      wrong: s.stats.wrong, masteredAdded: s.stats.masteredAdded
+    };
+    state.session = null;
+    state.view = "complete";
+    save();
+    render({ toTop: true });
+  }
+
+  function afterReviewChange() {
+    var s = state.session;
+    if (!s || s.phase !== "feedback") return;
+    s.pos++;
+    s.phase = "question";
+    s.attempt = null;
+    if (s.pos >= s.queue.length) {
+      completeRound(s);
+      return;
+    }
+    beginAttempt();
+    focusNextIfShort();
+    save();
+    render({ toTop: true });
+  }
+
+  function reviewMaster() {
+    var s = state.session;
+    if (!s || s.phase !== "feedback") return;
+    var w = BY_ID[s.queue[s.pos]];
+    var c = ensureCard(w.id);
+    if (!c.mastered) s.stats.masteredAdded++;
+    c.mastered = true;
+    c.wrong = false;
+    afterReviewChange();
+  }
+
+  function reviewAgain() {
+    var s = state.session;
+    if (!s || s.phase !== "feedback") return;
+    var w = BY_ID[s.queue[s.pos]];
+    ensureCard(w.id).mastered = false;
+    s.queue.push(w.id);
+    afterReviewChange();
+  }
+
+  function reviewRemoveWrong() {
+    var s = state.session;
+    if (!s || s.phase !== "feedback") return;
+    var w = BY_ID[s.queue[s.pos]];
+    var c = ensureCard(w.id);
+    if (!c.wrong) return;
+    c.wrong = false;
+    afterReviewChange();
+  }
+
+  /* ───────────── grading actions ───────────── */
+
+  function chooseOption(index) {
+    var s = state.session;
+    if (!s || s.phase !== "question" || !s.attempt || s.attempt.kind !== "choice") return;
+    if (!Number.isInteger(index) || index < 0 || index > 3) return;
+    var w = BY_ID[s.queue[s.pos]];
+    s.attempt.selected = index;
+    settle(s.attempt.options[index] === w.id);
+  }
+
+  function submitShort() {
+    var s = state.session;
+    if (!s || s.phase !== "question" || !s.attempt || s.attempt.kind !== "short") return;
+    var input = document.getElementById("spellInput");
+    if (input) s.attempt.text = input.value;
+    var norm = normalizeSpelling(s.attempt.text);
+    if (!norm) {
+      toast("先写下你的德语答案，再检查拼写。");
+      if (input) { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }
+      return;
+    }
+    s.attempt.userNorm = norm;
+    var w = BY_ID[s.queue[s.pos]];
+    var ok = w.answers.some(function (ans) { return normalizeSpelling(ans) === norm; });
+    settle(ok);
+  }
+
+  function toggleHint() {
+    var s = state.session;
+    if (!s || s.phase !== "question" || !s.attempt || s.attempt.kind !== "short") return;
+    if (s.attempt.hintUsed) return;
+    s.attempt.hintUsed = true;
+    save();
+    ui.focusInput = true;
+    render();
+  }
+
+  function chunkPick(slot) {
+    var s = state.session;
+    if (!s || s.phase !== "question" || !s.attempt || s.attempt.kind !== "long") return;
+    var w = BY_ID[s.queue[s.pos]];
+    if (!Number.isInteger(slot) || slot < 0 || slot >= w.chunks.length) return;
+    if (s.attempt.chosen.indexOf(slot) !== -1) return;
+    s.attempt.chosen.push(slot);
+    save();
+    render();
+  }
+
+  function chunkRemove(index) {
+    var s = state.session;
+    if (!s || s.phase !== "question" || !s.attempt || s.attempt.kind !== "long") return;
+    if (!Number.isInteger(index) || index < 0 || index >= s.attempt.chosen.length) return;
+    s.attempt.chosen.splice(index, 1);
+    save();
+    render();
+  }
+
+  function chunkUndo() {
+    var s = state.session;
+    if (!s || s.phase !== "question" || !s.attempt || s.attempt.kind !== "long") return;
+    s.attempt.chosen.pop();
+    save();
+    render();
+  }
+
+  function chunkClear() {
+    var s = state.session;
+    if (!s || s.phase !== "question" || !s.attempt || s.attempt.kind !== "long") return;
+    s.attempt.chosen = [];
+    save();
+    render();
+  }
+
+  function chunkCheck() {
+    var s = state.session;
+    if (!s || s.phase !== "question" || !s.attempt || s.attempt.kind !== "long") return;
+    var w = BY_ID[s.queue[s.pos]];
+    if (s.attempt.chosen.length !== w.chunks.length) {
+      toast("先把所有词块排好，再检查。");
+      return;
+    }
+    var actual = s.attempt.chosen.map(function (slot) { return w.chunks[s.attempt.shuffle[slot]]; });
+    var ok = actual.length === w.chunks.length && actual.every(function (token, i) { return token === w.chunks[i]; });
+    settle(ok);
+  }
+
+  /* ───────────── view: home ───────────── */
+
+  function renderHome() {
+    var counts = computeCounts();
+    var active = state.filter;
+    var def = filterDef(active);
+    var qIds = queueFor(active);
+    var shortN = 0;
+    qIds.forEach(function (id) { if (BY_ID[id].type === "short") shortN++; });
+    var longN = qIds.length - shortN;
+    var pct = (counts.mastered / MAX * 100).toFixed(2);
+    var filterButtons = FILTERS.map(function (f) {
+      var on = active === f.key;
+      return '<button type="button" class="filter-btn" data-action="select-filter" data-filter="' + f.key + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        '<span class="f-top"><strong>' + esc(f.label) + '</strong><span class="f-count">' + counts.byFilter[f.key] + '</span></span>' +
+        '<small>' + esc(f.sub) + '</small><span class="check-dot" aria-hidden="true"></span></button>';
+    }).join("");
+
+    var resume = "";
+    if (state.session) {
+      var rs = state.session;
+      resume = '<button type="button" class="resume-card" data-action="continue-session">' +
+        '<span class="resume-play" aria-hidden="true">▶</span>' +
+        '<span class="resume-copy"><small>上一轮还没背完</small><strong>' +
+        (rs.mode === "A" ? "模式 A · 德 → 汉四选一" : "模式 B · 汉 → 德智能分级") +
+        ' · ' + esc(filterDef(rs.filter).short) + '</strong><em>第 ' + (rs.pos + 1) + ' / ' + rs.queue.length +
+        ' 题 · 已答 ' + rs.stats.answered + '</em></span><span class="resume-go">接着背 →</span></button>';
+    }
+
+    var emptyNote = qIds.length === 0;
+    var planA = emptyNote ? "这个范围还是空的" : "本轮 " + qIds.length + " 条 · 四选一";
+    var planB = emptyNote ? "这个范围还是空的" : "本轮 " + qIds.length + " 条 · " + shortN + " 默写 / " + longN + " 拼配";
+    var modes = '' +
+      '<button type="button" class="mode-card mode-a' + (emptyNote ? " is-empty" : "") + '" data-action="start-mode" data-mode="A">' +
+        '<span class="mode-letter" aria-hidden="true">A</span>' +
+        '<span class="mode-body"><span class="mode-kicker">认读保底</span><strong>德 → 汉 四选一</strong>' +
+        '<span class="mode-desc">看德语，辨中文；四个选项里找准释义。</span><span class="mode-plan">' + planA + '</span></span>' +
+        '<span class="mode-arrow" aria-hidden="true">→</span></button>' +
+      '<button type="button" class="mode-card mode-b' + (emptyNote ? " is-empty" : "") + '" data-action="start-mode" data-mode="B">' +
+        '<span class="mode-letter" aria-hidden="true">B</span>' +
+        '<span class="mode-body"><span class="mode-kicker">闭卷输出</span><strong>汉 → 德 智能分级</strong>' +
+        '<span class="mode-desc">短词条严格默写；长短语、句子用词块拼配。</span><span class="mode-plan">' + planB + '</span></span>' +
+        '<span class="mode-arrow" aria-hidden="true">→</span></button>';
+
+    return '<div class="app-shell">' +
+      '<header class="home-head"><div class="brand">' +
+        '<div class="brand-mark" aria-hidden="true"><span>DE</span></div>' +
+        '<div><p class="eyebrow">MESSE · DEUTSCH</p><h1>会展德语 <span class="level">L3–L4</span></h1><p class="sub">双向背词 · 闭卷冲刺</p></div>' +
+      '</div><button type="button" class="info-btn" data-action="open-rules" aria-label="查看出题规则与数据说明">i</button></header>' +
+      '<section class="hero-card" aria-label="学习进度">' +
+        '<div class="hero-top"><span class="kicker">你的词库进度</span><span class="saved-note' + (storageOk ? "" : " unsaved") + '">' + (storageOk ? "自动保存在本机" : "仅本次打开有效") + '</span></div>' +
+        '<div class="hero-count"><strong>' + counts.mastered + '</strong><span>/ ' + MAX + ' 已掌握</span></div>' +
+        '<div class="progress-rail" role="progressbar" aria-label="已掌握进度" aria-valuemin="0" aria-valuemax="' + MAX + '" aria-valuenow="' + counts.mastered + '"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="hero-stats">' +
+          '<button type="button" class="hero-stat" data-action="open-list" data-which="mastered" aria-label="查看已掌握列表"><span>已掌握 ›</span><strong>' + counts.mastered + '</strong></button>' +
+          '<button type="button" class="hero-stat wrong-stat" data-action="open-list" data-which="wrong" aria-label="查看错题本"><span>错题本 ›</span><strong>' + counts.wrong + '</strong></button>' +
+          '<div class="hero-stat"><span>已练过</span><strong>' + counts.seen + '</strong></div>' +
+        '</div>' +
+      '</section>' + resume +
+      '<div class="section-head"><h2>先背哪一组</h2><span class="aside">当前范围：<b>' + esc(def.short) + '</b></span></div>' +
+      '<div class="filter-grid" role="group" aria-label="词条范围筛选">' + filterButtons + '</div>' +
+      '<p class="filter-note">' + filterNote(active) + '</p>' +
+      '<div class="section-head"><h2>选一种练法</h2><span class="aside">背词，不靠眼熟</span></div>' +
+      modes +
+      '<footer class="home-foot"><span class="offline-flag">离线可用 · 进度只存本机</span><button type="button" class="text-btn" data-action="open-rules">出题规则与数据说明</button></footer>' +
+    '</div>';
+  }
+
+  /* ───────────── view: session ───────────── */
+
+  function badgeMarkup(w) {
+    return '<span class="badge source-' + SOURCE_CLASS[w.source] + '">' + esc(w.source) + '</span>' +
+      '<span class="badge" title="课文归属">' + esc(w.unit) + '</span>' +
+      '<span class="badge type-' + w.type + '">' + esc(w.typeLabel) + '</span>' +
+      (w.core ? '<span class="badge core">高频核心</span>' : "");
+  }
+
+  function usageMarkup(w) {
+    if (!w.usage) return "";
+    return '<p class="usage-note"><b>补充</b>' + esc(w.usage) + "</p>";
+  }
+
+  function feedbackMarkup(ok, strong, detail) {
+    return '<div class="feedback ' + (ok ? "good" : "bad") + '" role="status" aria-live="polite">' +
+      '<div class="fb-icon" aria-hidden="true">' + (ok ? "✓" : "!") + '</div>' +
+      '<div><strong>' + strong + '</strong>' + (detail ? '<p>' + detail + '</p>' : "") + '</div></div>';
+  }
+
+  function optionMarkup(w) {
+    var a = state.session.attempt;
+    var html = '<div class="options" role="group" aria-label="中文选项">';
+    a.options.forEach(function (id, idx) {
+      var isCorrect = id === w.id;
+      var cls = "option-btn";
+      var mark = "";
+      if (a.submitted) {
+        if (isCorrect) { cls += " correct"; mark = "✓"; }
+        else if (idx === a.selected) { cls += " wrong"; mark = "✕"; }
+        else { cls += " dimmed"; }
+      }
+      html += '<button type="button" class="' + cls + '" data-action="select-option" data-opt="' + idx + '"' +
+        (a.submitted ? " disabled" : "") + ' aria-label="选项 ' + "ABCD"[idx] + '：' + esc(BY_ID[id].gloss) + '">' +
+        '<span class="option-key" aria-hidden="true">' + "ABCD"[idx] + '</span>' +
+        '<span class="option-text">' + esc(BY_ID[id].gloss) + '</span>' +
+        '<span class="option-mark" aria-hidden="true">' + mark + '</span></button>';
+    });
+    return html + "</div>";
+  }
+
+  function modeABody(w) {
+    var a = state.session.attempt;
+    var html = '<p class="q-instruction">看德语，选出正确的中文意思</p>' +
+      '<div class="q-prompt-de' + (w.type === "long" ? " is-long" : "") + '" lang="de">' + esc(w.display) + "</div>" +
+      optionMarkup(w);
+    if (a.submitted) {
+      if (a.ok) {
+        html += feedbackMarkup(true, "答对了，记得很稳。", "释义：<b>" + esc(w.gloss) + "</b>");
+      } else {
+        html += feedbackMarkup(false, "这次没选对，已自动收进错题本。", "正确释义：<b>" + esc(w.gloss) + "</b>");
+      }
+      html += usageMarkup(w);
+    }
+    return html;
+  }
+
+  function shortBody(w) {
+    var a = state.session.attempt;
+    var promptHints = "";
+    if (w.needsArticleHint) promptHints += '<span class="hint-badge">含冠词</span>';
+    if (w.grammar && !w.noun) promptHints += '<span class="hint-badge grammar">' + esc(w.grammar) + "</span>";
+
+    var html = '<p class="q-instruction">看中文释义，用德语原生键盘默写</p>' +
+      '<div class="q-prompt-zh">' + esc(w.gloss) + "</div>" +
+      (promptHints ? '<div class="prompt-hints">' + promptHints + "</div>" : "");
+
+    if (!a.submitted) {
+      html += '<div class="spell-area">' +
+        '<label class="spell-label" for="spellInput">德语拼写</label>' +
+        '<input class="spell-input" id="spellInput" type="text" inputmode="text" lang="de" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="在这里默写…" value="' + esc(a.text) + '" aria-describedby="spellFoot">' +
+        '<div class="spell-tools"><button type="button" class="hint-toggle" data-action="toggle-hint"' + (a.hintUsed ? " disabled" : "") + ' aria-expanded="' + (a.hintUsed ? "true" : "false") + '">首字母 + 词长提示</button>' +
+        '<span class="spell-mini">卡壳时再点，直接输入即可</span></div>' +
+        (a.hintUsed ? hintMarkup(w.answers[0]) : "") +
+        '<div class="spell-actions"><button type="button" class="btn btn-primary" data-action="submit-short">检查拼写 <span class="btn-arrow" aria-hidden="true">→</span></button></div>' +
+        '<p class="spell-foot" id="spellFoot">严格判分：大小写、冠词、ä / ö / ü / ß 都算数。<br>首尾和多余的连续空格会自动整理。</p>' +
+      "</div>";
+      return html;
+    }
+
+    if (a.ok) {
+      html += feedbackMarkup(true, "拼写完全正确。", "标准拼写：<span class=\"answer-em\">" + esc(w.answers[0]) + "</span>");
+      html += usageMarkup(w);
+      return html;
+    }
+
+    var userNorm = a.userNorm || normalizeSpelling(a.text);
+    var expected = w.answers[0];
+    var marked = diffMarkup(userNorm, expected);
+    var reason = diffReason(userNorm, expected);
+    html += '<div class="spell-result">' +
+      feedbackMarkup(false, reason.title, reason.detail) +
+      '<div class="answer-pair">' +
+        '<div class="answer-line"><span class="al-label">你的拼写</span><div class="diff-text" lang="de">' + marked.userHtml + "</div></div>" +
+        '<div class="answer-line is-expected"><span class="al-label">正确拼写</span><div class="diff-text" lang="de">' + marked.expectedHtml + "</div></div>" +
+      "</div>" +
+      '<p class="diff-legend"><span class="red-dot"></span>红色 = 拼错、漏写、多写或大小写不符的位置</p>' +
+      usageMarkup(w) + "</div>";
+    return html;
+  }
+
+  function expectedSequenceMarkup(w) {
+    var html = '<div class="correct-sequence"><span class="cs-label">正确顺序</span><div class="cs-chips">';
+    w.chunks.forEach(function (chunk, i) {
+      html += '<span class="cs-chip"><span class="cs-n">' + (i + 1) + "</span>" + esc(chunk) + "</span>";
+    });
+    return html + "</div></div>";
+  }
+
+  function longBody(w) {
+    var a = state.session.attempt;
+    var chunks = w.chunks;
+    var n = chunks.length;
+    var chosen = a.chosen;
+    var html = '<p class="q-instruction">把打乱的词块排成完整表达，注意介词和框型结构</p>' +
+      '<div class="q-prompt-zh is-long">' + esc(w.gloss) + "</div>" +
+      '<div class="chunk-area">' +
+      '<div class="chunk-title-row"><span class="chunk-label">' + (a.submitted ? "你排出的顺序" : "点词块，按正确的顺序放入作答区") + '</span><span class="chunk-count">' + (a.submitted ? "对照批改" : "已放 " + chosen.length + " / " + n + " 块") + "</span></div>";
+
+    if (!a.submitted) {
+      html += '<div class="chunk-tray' + (chosen.length === 0 ? " is-empty" : "") + '" aria-label="已放好的词块">';
+      if (!chosen.length) html += '<span class="chunk-placeholder">先点下面的词块，<br>它们会按点选顺序排在这里。</span>';
+      chosen.forEach(function (slot, idx) {
+        var text = chunks[a.shuffle[slot]];
+        html += '<button type="button" class="chunk-slot" data-action="chunk-remove" data-idx="' + idx + '" aria-label="移除第 ' + (idx + 1) + ' 个词块：' + esc(text) + '"><span class="slot-num" aria-hidden="true">' + (idx + 1) + "</span>" + esc(text) + "</button>";
+      });
+      html += "</div>";
+      html += '<div class="chunk-bank-label">打乱的词块</div><div class="chunk-bank">';
+      var bankAny = false;
+      a.shuffle.forEach(function (orig, slot) {
+        if (chosen.indexOf(slot) !== -1) return;
+        bankAny = true;
+        html += '<button type="button" class="chunk-bank-btn" data-action="chunk-pick" data-slot="' + slot + '">' + esc(chunks[orig]) + "</button>";
+      });
+      if (!bankAny) html += '<span class="chunk-placeholder">词块都放好了，检查一下顺序。</span>';
+      html += "</div>" +
+        '<div class="chunk-controls">' +
+          '<button type="button" class="chunk-tool" data-action="chunk-undo"' + (chosen.length ? "" : " disabled") + '>撤回一步</button>' +
+          '<button type="button" class="chunk-tool" data-action="chunk-clear"' + (chosen.length ? "" : " disabled") + '>清空</button>' +
+        "</div>" +
+        '<button type="button" class="btn btn-primary chunk-check" data-action="chunk-check"' + (chosen.length === n ? "" : " disabled") + '>检查拼配 <span class="btn-arrow" aria-hidden="true">→</span></button>' +
+      "</div>";
+      if (chosen.length === n) {
+        // No extra hint before checking: occupying all slots is the only condition.
+      }
+      return html;
+    }
+
+    // Submitted: mark each slot good/bad, and show omissions explicitly.
+    html += '<div class="chunk-tray" aria-label="你的排序结果">';
+    var totalSlots = Math.max(chosen.length, n);
+    for (var i = 0; i < totalSlots; i++) {
+      if (i < chosen.length) {
+        var shown = chunks[a.shuffle[chosen[i]]];
+        var good = i < n && shown === chunks[i];
+        html += '<span class="chunk-slot ' + (good ? "good" : "bad") + '"><span class="slot-num">' + (i + 1) + "</span>" + esc(shown) + "</span>";
+      } else {
+        html += '<span class="chunk-slot missing"><span class="slot-num">' + (i + 1) + "</span>漏：" + esc(chunks[i]) + "</span>";
+      }
+    }
+    html += "</div>";
+    if (a.ok) {
+      html += feedbackMarkup(true, "词块顺序正确，这个表达拿下了。", "完整表达：<span class=\"answer-em\">" + esc(w.de) + "</span>");
+    } else {
+      html += feedbackMarkup(false, "词块排错了，已自动收进错题本。", "对照正确顺序再看一遍，留意固定搭配和介词。");
+      html += expectedSequenceMarkup(w);
+    }
+    html += usageMarkup(w) + "</div>";
+    return html;
+  }
+
+  function reviewMarkup(w) {
+    var c = peekCard(w.id);
+    var inWrong = !!(c && c.wrong);
+    var note = inWrong
+      ? "“再记一次”会排到本轮末尾；“已掌握”也会一并移出错题本。"
+      : "当前不在错题本里；“再记一次”会把这题排到本轮末尾。";
+    return '<div class="review-block">' +
+      '<p class="review-label">这条词，接下来怎么处理？</p>' +
+      '<button type="button" class="btn btn-primary" data-action="review-master">已掌握 <span class="btn-arrow" aria-hidden="true">→</span></button>' +
+      '<div class="review-row">' +
+        '<button type="button" class="btn btn-secondary" data-action="review-again">再记一次</button>' +
+        '<button type="button" class="btn btn-quiet" data-action="review-remove-wrong"' + (inWrong ? "" : ' disabled title="当前不在错题本"') + '>移出错题本</button>' +
+      "</div>" +
+      '<p class="review-note">' + note + "</p>" +
+    "</div>";
+  }
+
+  function renderSession() {
+    var s = state.session;
+    var w = BY_ID[s.queue[s.pos]];
+    var pct = (s.pos / s.queue.length * 100).toFixed(2);
+    var title = s.mode === "A" ? "模式 A · 德 → 汉" : "模式 B · 汉 → 德";
+    var filterShort = filterDef(s.filter).short;
+    var body = s.mode === "A" ? modeABody(w) : (w.type === "short" ? shortBody(w) : longBody(w));
+    return '<div class="app-shell play-wrap">' +
+      '<div class="play-head">' +
+        '<button type="button" class="back-btn" data-action="back-home">‹ 返回</button>' +
+        '<span class="play-title">' + title + '</span>' +
+        '<button type="button" class="rule-btn" data-action="open-rules">规则</button>' +
+      '</div>' +
+      '<div class="session-progress">' +
+        '<div class="sp-top">' +
+          '<span class="sp-left">' +
+            '<span class="scope-chip" title="本轮筛选范围：' + esc(filterShort) + '"><span class="scope-cap">范围</span><b>' + esc(filterShort) + '</b></span>' +
+            '<span class="sp-count">第 <b>' + (s.pos + 1) + '</b> / ' + s.queue.length + ' 题</span>' +
+          '</span>' +
+          '<span class="sp-score">' +
+            '<span class="combo" aria-label="连续答对 ' + s.stats.combo + ' 题">连对 <b>' + s.stats.combo + '</b></span>' +
+            '<span class="ok">✓ ' + s.stats.correct + '</span>' +
+            '<span class="bad">✕ ' + s.stats.wrong + '</span>' +
+          '</span>' +
+        '</div>' +
+        '<div class="progress-rail" role="progressbar" aria-label="本轮进度" aria-valuemin="0" aria-valuemax="' + s.queue.length + '" aria-valuenow="' + s.pos + '"><i style="width:' + pct + '%"></i></div>' +
+      '</div>' +
+      '<article class="question-card">' +
+        '<div class="meta-row">' + badgeMarkup(w) + '</div>' +
+        body +
+        (s.phase === "feedback" ? reviewMarkup(w) : "") +
+      '</article>' +
+    '</div>';
+  }
+
+  /* ───────────── view: completion ───────────── */
+
+  function renderComplete() {
+    var c = state.completion;
+    var def = filterDef(c.filter);
+    var counts = computeCounts();
+    return '<div class="app-shell complete-wrap">' +
+      '<div class="complete-card">' +
+        '<div class="complete-seal" aria-hidden="true">✓</div>' +
+        '<p class="complete-kicker">ROUND COMPLETE</p>' +
+        '<h1 class="complete-title">这一轮，收工。</h1>' +
+        '<p class="complete-sub">' + (c.mode === "A" ? "德 → 汉 四选一" : "汉 → 德 智能分级") + ' · ' + esc(def.short) + '</p>' +
+        '<div class="summary-grid">' +
+          '<div class="summary-cell"><strong>' + c.answered + '</strong><span>本轮作答</span></div>' +
+          '<div class="summary-cell"><strong>' + c.correct + '</strong><span>答对</span></div>' +
+          '<div class="summary-cell bad-sum"><strong>' + c.wrong + '</strong><span>答错</span></div>' +
+        '</div>' +
+        '<p class="complete-foot">这一轮新掌握 <b>' + c.masteredAdded + '</b> 条。<br>现在已掌握 <b>' + counts.mastered + '</b> / ' + MAX + '，错题本里还有 <b>' + counts.wrong + '</b> 条。</p>' +
+        '<div class="complete-actions">' +
+          '<button type="button" class="btn btn-primary" data-action="completion-again">再来一轮 <span class="btn-arrow" aria-hidden="true">→</span></button>' +
+          '<button type="button" class="btn btn-secondary" data-action="completion-home">回到首页</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ───────────── modal views ───────────── */
+
+  function rulesMarkup() {
+    return '<div class="modal-backdrop" data-backdrop="1">' +
+      '<section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">' +
+        '<div class="modal-head"><div><p class="m-kicker">HOW IT WORKS</p><h2 id="rulesTitle">出题规则与数据说明</h2></div>' +
+        '<button type="button" class="modal-close" data-action="close-modal" aria-label="关闭规则">×</button></div>' +
+        '<div class="modal-body">' +
+          '<section class="rules-section"><h3><span class="rule-no">01</span>词库从哪来</h3>' +
+            '<p>完整录入《会展德语L3-L4复习题库.docx》「二、双向词汇」<b>233 条</b>：课堂笔记 165 条、课本词栏 27 条、听说补充 41 条；L3 117 条、L4 116 条。</p>' +
+            '<p>每条都保留来源和课文归属（如 L3B、L4 · p71 听力），并标为「单词/短词组」190 条或「长短语/句子」43 条。词表里的冠词、反身代词、格位标注和变音字母均照录。</p>' +
+            '<p>三处源文特别说明：<b>Zargen</b> 照录听说补充原文“支持（课本原印；疑为排印异文）”；<b>Tribut</b> 的搭配 <i>einen Tribut fordern</i> 和 <b>hapern</b> 的 <i>es hapert mit ...</i> 放到答后补充，不在中文题干里剧透德语。</p>' +
+          '</section>' +
+          '<section class="rules-section"><h3><span class="rule-no">02</span>推送顺序与六个筛选</h3>' +
+            '<p><b>全部（全量推）</b>始终按 <span class="rule-em">课堂笔记 → 课本词栏 → 听说补充</span> 推送，组内按原题顺序；已掌握的词也会继续出现，所以叫全量推。</p>' +
+            '<p>仅课堂笔记、仅 L3、仅 L4、高频核心词、错题本这五个范围也沿用同一来源优先级。切换筛选会记住，点下方模式卡才开始新一轮。</p>' +
+            '<p><b>高频核心词</b>共 47 条：27 条课本词栏 + 简答题第 5、9 题的 18 条课堂笔记关键词 + 同一关键词在其他出处的 2 条（generieren、es sei denn 的其他出现）。</p>' +
+          '</section>' +
+          '<section class="rules-section"><h3><span class="rule-no">03</span>模式 A · 德 → 汉 四选一</h3>' +
+            '<p>覆盖全部 233 条。题干保留冠词、反身代词、介词和格位；四个中文选项只有一个正确。点选即判分，正确的选项变绿，选错的选项变红；答错自动进错题本，并把该词从「已掌握」中撤下。</p>' +
+          '</section>' +
+          '<section class="rules-section"><h3><span class="rule-no">04</span>模式 B · 短词条：严格默写</h3>' +
+            '<p><b>单词/短词组（190 条）</b>要求直接打出完整德语，包括冠词。中文题干若以冠词开头会标「含冠词」。判分严格区分大小写、词形、冠词以及 <span class="rule-em">ä / ö / ü / ß</span>，页面不提供虚拟变音键，也不会改你的输入。</p>' +
+            '<p>答错后，你的拼写和标准拼写会逐字符对照：<b>红色</b>标出拼错、漏写、多写或大小写不符的位置。点「首字母 + 词长提示」会显示每个词的首字母和字母数，提示不影响判分。只接受词表本身以斜线并列的写法（vag / vage、weiche / harte Ziele），以及重复空格的整理。</p>' +
+          '</section>' +
+          '<section class="rules-section"><h3><span class="rule-no">05</span>模式 B · 长词条：词块排序</h3>' +
+            '<p><b>长短语/句子（43 条）</b>不要求手打整句。页面把完整表达拆成词块并打乱，点词块按顺序放入作答区；可以撤回、清空，点已放的词块可把它取出。全部放好后检查，顺序不对会逐块标出并展示正确顺序，自动进错题本。</p>' +
+            '<p>分类按原句是否为完整句子、四个及以上实词、带格位/省略号的句型框架来判断；其余固定搭配、动词与单名词归入拼写，强调闭卷时的主动产出。</p>' +
+          '</section>' +
+          '<section class="rules-section"><h3><span class="rule-no">06</span>掌握、重来与错题本</h3>' +
+            '<ul>' +
+              '<li><b>已掌握：</b>标为已掌握并移出错题本，进入下一题。</li>' +
+              '<li><b>再记一次：</b>把这一条排到本轮末尾，之后还会遇到。</li>' +
+              '<li><b>移出错题本：</b>只把这个词从错题本移除；只有它在错题本里时按钮才可按。</li>' +
+            '</ul>' +
+            '<p>点返回会保留这一轮的位置；首页的「接着背」可以继续。点「已掌握」或「移出错题本」做完整轮最后一题后会出现本轮小结。</p>' +
+          '</section>' +
+          '<section class="rules-section"><h3><span class="rule-no">07</span>离线与本机保存</h3>' +
+            '<p>所有词条、样式和脚本都在这一个 HTML 里，不请求网络、不依赖 CDN。进度用 Safari 的 localStorage 自动保存，换设备或清除网站数据不会同步。无痕模式等禁止本地存储时，页面顶部会提示「仅本次打开有效」。</p>' +
+          '</section>' +
+          '<div class="rules-danger"><button type="button" class="btn btn-quiet" data-action="reset-ask">清空全部进度</button></div>' +
+          '<p class="rules-foot">词库来自《会展德语L3-L4复习题库.docx》「二、双向词汇」。排版与标点按源文整理；若有疑义，以课本为准。</p>' +
+        '</div>' +
+      '</section></div>';
+  }
+
+  function listMarkup(which) {
+    var isWrong = which === "wrong";
+    var rows = WORDS.filter(function (w) {
+      var c = peekCard(w.id);
+      return c && (isWrong ? c.wrong : c.mastered);
+    }).sort(function (a, b) { return a.sourceRank - b.sourceRank || a.order - b.order; });
+    var title = isWrong ? "错题本" : "已掌握";
+    var kicker = isWrong ? "WRONG BOOK" : "MASTERED";
+    var body = "";
+    if (!rows.length) {
+      body = '<div class="empty-list"><strong>' + (isWrong ? "错题本还是空的" : "还没有标为已掌握的词") + '</strong><p>' +
+        (isWrong ? "在模式 A 或 B 里答错的词会自动收进来。" : "做完一题、觉得稳了，就点「已掌握」。") + "</p></div>";
+    } else {
+      body = '<p class="list-count-note">共 ' + rows.length + ' 条。点右侧按钮会立即更新并自动保存。</p><div class="list-rows">' +
+        rows.map(function (w) {
+          return '<div class="list-row"><div class="list-main"><strong lang="de">' + esc(w.display) + '</strong><span class="list-zh">' + esc(w.gloss) + '</span><span class="list-meta">' + esc(w.source) + " · " + esc(w.unit) + '</span></div>' +
+            '<button type="button" class="list-remove" data-action="list-remove" data-id="' + w.id + '" aria-label="' + (isWrong ? "将 " : "从已掌握移出 ") + esc(w.display) + '">' + (isWrong ? "移出错题本" : "移出") + "</button></div>";
+        }).join("") + "</div>";
+    }
+    return '<div class="modal-backdrop" data-backdrop="1">' +
+      '<section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="listTitle">' +
+        '<div class="modal-head"><div><p class="m-kicker">' + kicker + '</p><h2 id="listTitle">' + title + ' · ' + rows.length + '</h2></div>' +
+        '<button type="button" class="modal-close" data-action="close-modal" aria-label="关闭列表">×</button></div>' +
+        '<div class="modal-body">' + body + "</div>" +
+      "</section></div>";
+  }
+
+  function confirmMarkup(m) {
+    var isReset = m.action === "confirm-reset";
+    return '<div class="modal-backdrop" data-backdrop="1">' +
+      '<section class="modal-panel confirm-panel" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">' +
+        '<div class="confirm-content"><h2 id="confirmTitle">' + esc(m.title) + "</h2><p>" + esc(m.message) + "</p>" +
+          '<div class="confirm-actions"><button type="button" class="btn btn-secondary" data-action="close-modal">' + esc(m.cancelText) + '</button>' +
+          '<button type="button" class="btn ' + (isReset ? "btn-danger" : "btn-primary") + '" data-action="' + m.action + '">' + esc(m.confirmText) + "</button></div>" +
+        "</div>" +
+      "</section></div>";
+  }
+
+  function modalMarkup() {
+    var m = ui.modal;
+    if (!m) return "";
+    if (m.type === "rules") return rulesMarkup();
+    if (m.type === "list") return listMarkup(m.which);
+    if (m.type === "confirm") return confirmMarkup(m);
+    return "";
+  }
+
+  function renderModal() {
+    modalRoot.innerHTML = modalMarkup();
+    document.body.classList.toggle("modal-open", !!ui.modal);
+  }
+
+  function closeModal() {
+    ui.modal = null;
+    ui.pendingStart = null;
+    renderModal();
+  }
+
+  /* ───────────── top-level render ───────────── */
+
+  function render(options) {
+    var opts = options || {};
+    var html;
+    if (state.view === "session" && state.session) html = renderSession();
+    else if (state.view === "complete" && state.completion) html = renderComplete();
+    else html = renderHome();
+    appEl.innerHTML = html;
+    renderModal();
+    if (opts.toTop) {
+      try { window.scrollTo(0, 0); } catch (e) { /* no-op */ }
+    }
+    if (ui.focusInput) {
+      ui.focusInput = false;
+      var input = document.getElementById("spellInput");
+      if (input) {
+        try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) { /* no-op */ } }
+      }
+    }
+  }
+
+  function toast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    if (ui.toastTimer) clearTimeout(ui.toastTimer);
+    ui.toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
+  }
+
+  function resetAll() {
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) { storageOk = false; }
+    state = defaultState();
+    ui.modal = null;
+    ui.pendingStart = null;
+    ui.focusInput = false;
+    save();
+    render({ toTop: true });
+    toast("进度已清空，可以重新开始了。");
+  }
+
+  /* ───────────── events ───────────── */
+
+  function handleAction(action, el) {
+    switch (action) {
+      case "open-rules":
+        ui.modal = { type: "rules" };
+        renderModal();
+        break;
+      case "close-modal":
+        closeModal();
+        break;
+      case "select-filter":
+        if (FILTER_KEYS.indexOf(el.dataset.filter) === -1) return;
+        state.filter = el.dataset.filter;
+        save();
+        render();
+        break;
+      case "open-list":
+        ui.modal = { type: "list", which: el.dataset.which === "wrong" ? "wrong" : "mastered" };
+        renderModal();
+        break;
+      case "start-mode":
+        requestStart(el.dataset.mode === "B" ? "B" : "A");
+        break;
+      case "continue-session":
+        if (state.session) {
+          state.view = "session";
+          focusNextIfShort();
+          save();
+          ui.focusInput = state.session.phase === "question" && state.session.mode === "B" && BY_ID[state.session.queue[state.session.pos]].type === "short";
+          render({ toTop: true });
+        }
+        break;
+      case "back-home":
+        state.view = "home";
+        save();
+        render({ toTop: true });
+        break;
+      case "select-option":
+        chooseOption(Number(el.dataset.opt));
+        break;
+      case "toggle-hint":
+        toggleHint();
+        break;
+      case "submit-short":
+        submitShort();
+        break;
+      case "chunk-pick":
+        chunkPick(Number(el.dataset.slot));
+        break;
+      case "chunk-remove":
+        chunkRemove(Number(el.dataset.idx));
+        break;
+      case "chunk-undo":
+        chunkUndo();
+        break;
+      case "chunk-clear":
+        chunkClear();
+        break;
+      case "chunk-check":
+        chunkCheck();
+        break;
+      case "review-master":
+        reviewMaster();
+        break;
+      case "review-again":
+        reviewAgain();
+        break;
+      case "review-remove-wrong":
+        reviewRemoveWrong();
+        break;
+      case "list-remove": {
+        var lm = ui.modal;
+        if (!lm || lm.type !== "list") return;
+        var card = ensureCard(el.dataset.id);
+        if (lm.which === "wrong") card.wrong = false;
+        else card.mastered = false;
+        save();
+        render();
+        toast(lm.which === "wrong" ? "已移出错题本。" : "已从已掌握移出。");
+        break;
+      }
+      case "reset-ask":
+        ui.modal = {
+          type: "confirm", action: "confirm-reset", title: "清空全部进度？",
+          message: "已掌握列表、错题本、作答统计和还没背完的一轮都会被清空。这个操作不能撤销。",
+          confirmText: "清空全部进度", cancelText: "先不清空"
+        };
+        renderModal();
+        break;
+      case "confirm-start": {
+        var pending = ui.pendingStart;
+        ui.modal = null;
+        ui.pendingStart = null;
+        if (pending) startSession(pending.mode, pending.filter);
+        break;
+      }
+      case "confirm-reset":
+        resetAll();
+        break;
+      case "completion-again":
+        if (state.completion) {
+          var comp = state.completion;
+          state.filter = comp.filter;
+          requestStart(comp.mode, comp.filter);
+        }
+        break;
+      case "completion-home":
+        state.completion = null;
+        state.view = "home";
+        save();
+        render({ toTop: true });
+        break;
+      default:
+        break;
+    }
+  }
+
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    if (target && target.hasAttribute && target.hasAttribute("data-backdrop")) {
+      closeModal();
+      return;
+    }
+    var el = target && target.closest ? target.closest("[data-action]") : null;
+    if (!el) return;
+    if (el.disabled) return;
+    handleAction(el.dataset.action, el);
+  });
+
+  document.addEventListener("input", function (event) {
+    if (event.target && event.target.id === "spellInput") {
+      var s = state.session;
+      if (s && s.attempt) {
+        s.attempt.text = event.target.value;
+        save();
+      }
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && ui.modal) {
+      event.preventDefault();
+      closeModal();
+      return;
+    }
+    if (event.key === "Enter" && event.target && event.target.id === "spellInput") {
+      if (event.isComposing) return;
+      event.preventDefault();
+      submitShort();
+    }
+  });
+
+  // If something changed storage in another tab, keep the in-memory state stable.
+  // (No cross-tab merge: each tab saves its own latest state on its next action.)
+
+  render();
+})();
+
+</script>
+</body>
+</html>
